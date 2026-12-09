@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from .config import DEFAULT_REPOSITORY, FRENTES
+from .config import DEFAULT_REPOSITORY, FRENTES, ISSUES_MOVED_ON
 
 TIPOS = {
     "feat": "Funcionalidade",
@@ -36,18 +36,26 @@ def commit_type(message: str) -> str:
     return TIPOS.get(m.group(1).lower(), "Outro") if m else "Outro"
 
 
-def issue_refs(message: str) -> list[str]:
-    """Referências a issues. `#N` sem repositório é conloq/mash#N, onde ficam as issues do projeto.
+def issue_refs(message: str, repository: str, date: str = "") -> list[str]:
+    """Referências a issues, sempre como `dono/repo#N`.
 
+    `#N` sem repositório é do repositório do commit, como o GitHub lê. Commit anterior a
+    ISSUES_MOVED_ON (data ISO no começo de `date`) é exceção: na época, `#N` era conloq/mash#N.
     O número do PR em "Merge pull request #N" não é issue e fica de fora.
     """
+    padrao = DEFAULT_REPOSITORY if date and date[:10] < ISSUES_MOVED_ON else repository
     texto = _MERGE.sub("", message)
     refs = []
     for repo, numero in _REF.findall(texto):
-        ref = f"{repo or DEFAULT_REPOSITORY}#{numero}"
+        ref = f"{repo or padrao}#{numero}"
         if ref not in refs:
             refs.append(ref)
     return refs
+
+
+def short_ref(ref: str) -> str:
+    """`conloq/Back-End#12` vira `Back-End#12`; referência de outra organização fica inteira."""
+    return ref.removeprefix("conloq/")
 
 
 def sanitize(text: str) -> str:

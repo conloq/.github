@@ -6,6 +6,10 @@ from dataclasses import dataclass
 
 LOCAL_TIMEZONE = "America/Sao_Paulo"
 DEFAULT_REPOSITORY = "conloq/mash"
+# Até 08/12/2026 as issues do projeto ficavam em conloq/mash, e `#N` sem repositório apontava para lá.
+# Em 09/12/2026 elas foram para o repositório onde o código muda; desde então `#N` é do próprio repositório do commit,
+# como o GitHub lê.
+ISSUES_MOVED_ON = "2026-12-09"
 
 # Project V2 "Mash" da organização: o campo Sprint define o período de cada diário.
 PROJECT_ORGANIZATION = "conloq"

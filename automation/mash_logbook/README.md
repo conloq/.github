@@ -7,6 +7,7 @@ Gera o Diário de Bordo de uma sprint a partir dos commits dos sete repositório
 - Os provedores são tentados em ordem. Sem a chave, com erro, com limite de uso esgotado ou com resposta recusada, passa para o próximo.
 - Se nenhum responder, o resumo sai montado só dos dados, e o diário sai do mesmo jeito.
 - A resposta é recusada se citar issue, PR ou pessoa que não está nos dados, se tiver link ou se passar de 4000 caracteres.
+- `#N` sem repositório numa mensagem de commit é issue do próprio repositório do commit, como o GitHub lê. Em commit anterior a 09/12/2026, quando as issues ficavam no `conloq/mash`, `#N` continua sendo `conloq/mash#N`. No diário, as issues aparecem como `Back-End#12`.
 - Para a IA vai só uma linha por commit: data, frente, login, tipo, primeira linha da mensagem, issues e PR. E-mails e trechos com cara de chave são trocados por `[removido]` antes.
 
 Ordem padrão (`config.py`):

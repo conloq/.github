@@ -15,10 +15,10 @@ SYSTEM_PROMPT = (
     "Você escreve o Diário de Bordo de um projeto acadêmico de software. "
     "Use somente os fatos fornecidos. Não invente entrega, issue, número, pessoa, data nem resultado. "
     "Escreva em português do Brasil, com frases curtas e diretas, sem travessão, sem jargão e sem adjetivos de propaganda. "
-    "Cite issues apenas no formato #N e somente as que aparecem nos fatos. Não use links."
+    "Cite issues exatamente como aparecem nos fatos, no formato repositório#N (ex.: Back-End#12), e somente essas. Não use links."
 )
 
-_REF_RESPOSTA = re.compile(r"(?<![\w/])(?:[\w.-]+/[\w.-]+)?#(\d+)\b")
+_REF_RESPOSTA = re.compile(r"(?<![\w/.-])(?:[\w.-]+/)?(?:[\w.-]+)?#(\d+)\b")
 MAX_CHARS = 4000
 
 

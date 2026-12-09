@@ -92,3 +92,9 @@ def test_clean_replaces_long_and_short_dashes():
     from automation.mash_logbook.llm import _clean
 
     assert _clean("Backend – CORS liberado — porta 4000") == "Backend, CORS liberado, porta 4000"
+
+
+def test_validate_reads_issue_number_in_repository_form():
+    assert llm.validate("Entregue a Back-End#6.", {"6"}, set()) is None
+    assert llm.validate("Entregue a Back-End#99.", {"6"}, set()) == "issue que não está nos fatos: #99"
+    assert llm.validate("Entregue a conloq/frontend#99.", {"6"}, set()) == "issue que não está nos fatos: #99"
