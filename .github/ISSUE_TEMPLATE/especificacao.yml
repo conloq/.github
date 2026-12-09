@@ -13,7 +13,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Escreva só o que tem fonte (código na `main`, issue, decisão na conloq/mash#66).
+        Escreva só o que tem fonte (código na `main`, issue, decisão no roteiro conloq/documentation#56).
         O que você não conferiu vai em **Pendências** como `A CONFIRMAR`.
         Não escreva Sprint, data de entrega ou "depois do depósito": isso vence e vai nos campos do board.
 
