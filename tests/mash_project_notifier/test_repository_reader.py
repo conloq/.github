@@ -24,7 +24,27 @@ def test_link_pull_request_to_issue_requires_explicit_cross_repository_reference
     assert link_pull_request_to_issue(pr) == [{"repository": "conloq/mash", "number": 34}]
 
 
-def test_local_issue_reference_is_only_resolved_inside_planning_repository():
+def test_bare_issue_reference_belongs_to_the_pr_repository():
+    pr = {
+        "repository": "conloq/frontend",
+        "title": "Tela de receitas",
+        "body": "Closes #45",
+    }
+
+    assert link_pull_request_to_issue(pr) == [{"repository": "conloq/frontend", "number": 45}]
+
+
+def test_html_comment_in_pr_template_is_not_a_reference():
+    pr = {
+        "repository": "conloq/frontend",
+        "title": "Tela de receitas",
+        "body": "Closes #45<!-- ex.: Closes #32. Outro repo: Closes conloq/mash#32. -->",
+    }
+
+    assert link_pull_request_to_issue(pr) == [{"repository": "conloq/frontend", "number": 45}]
+
+
+def test_bare_issue_reference_in_legacy_mash_pr_stays_in_mash():
     pr = {
         "repository": "conloq/mash",
         "title": "Corrigir documentação #34",

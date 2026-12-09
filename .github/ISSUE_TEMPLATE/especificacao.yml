@@ -1,0 +1,138 @@
+# Formulário padrão da org: vale para todo repo da conloq sem .github/ISSUE_TEMPLATE próprio.
+# A issue nasce no repo onde o código muda (frontend, Back-End, database...).
+# Fonte do fluxo: specs/README.md e specs/_modelo.md no repo de coordenação. Mudou uma seção lá, mude aqui.
+# labels: só pega se a label existir no repo (type:*, scope:*, epic). Repo novo precisa das mesmas 7.
+# Sem `projects`: a issue entra no Project #2 quando vira sub-issue de um épico que já está nele.
+
+name: Especificação (história ou tarefa técnica)
+description: Issue que diz o resultado, o contrato e como conferir. Nasce como Draft.
+title: "[AREA] Verbo + resultado"
+type: Feature
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Escreva só o que tem fonte (código na `main`, issue, decisão na conloq/mash#66).
+        O que você não conferiu vai em **Pendências** como `A CONFIRMAR`.
+        Não escreva Sprint, data de entrega ou "depois do depósito": isso vence e vai nos campos do board.
+
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado
+      description: Uma frase. Issue técnica sem persona real? Escreva o resultado técnico e o porquê.
+      placeholder: Como <persona real>, quero <capacidade>, para <benefício>.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Como funciona hoje, qual o problema e por que importa. Prefira link a copiar texto.
+    validations:
+      required: true
+
+  - type: textarea
+    id: regras
+    attributes:
+      label: Regras de negócio
+      description: Quem pode fazer, estados permitidos, validações, exceções.
+      placeholder: "- ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contrato
+    attributes:
+      label: Contrato
+      description: |
+        Rota e respostas no padrão `{ "message": ... }` / `{ "error": ... }`, JSON em camelCase.
+        Sem rota? Escreva "Não se aplica" e o motivo.
+      placeholder: |
+        ```http
+        MÉTODO /rota
+        Authorization: Bearer <token>
+        ```
+
+        | Caso | Status | Corpo |
+        |---|---|---|
+        | Sucesso | 200 | `{ "message": "..." }` |
+        | Dado inválido | 400 | `{ "error": "..." }` |
+        | Sem token | 401 | resposta do `authMiddleware` |
+        | Recurso inexistente ou de outro usuário | 404 | `{ "error": "..." }` |
+    validations:
+      required: true
+
+  - type: textarea
+    id: como-fazer
+    attributes:
+      label: Como fazer
+      description: Só arquivos que você abriu na `main`. O resto vai em Pendências.
+      value: |
+        | Arquivo | O que muda |
+        |---|---|
+        | `caminho/real.js` | ... |
+    validations:
+      required: false
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceitação
+      description: Resultado que dá para observar. Um por linha.
+      placeholder: |
+        - [ ] Dado ..., quando ..., então ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: fora-do-escopo
+    attributes:
+      label: Fora do escopo
+      placeholder: "- ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependências
+      description: Depois de criar, marque o bloqueio também no campo nativo "blocked by".
+      value: |
+        - **Bloqueada por:** nenhuma
+        - **Libera:** nenhuma
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidências esperadas no PR
+      value: |
+        - Resposta HTTP de cada linha da tabela do contrato, print da tela, saída dos checks.
+    validations:
+      required: true
+
+  - type: textarea
+    id: pendencias
+    attributes:
+      label: Pendências
+      description: |
+        `A CONFIRMAR` pode ficar, mas precisa estar vazio para ir a Ready.
+        Contradiz o código? Não abra a issue: resolva antes.
+      value: |
+        - A CONFIRMAR: ... (dono: ...)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: conferencias
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Procurei issue parecida (aberta e fechada) e não é duplicata.
+          required: true
+        - label: Não tem Sprint, prazo nem data no texto.
+          required: true

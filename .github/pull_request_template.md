@@ -7,7 +7,7 @@
 
 ## Issue Relacionada
 
-Closes conloq/mash#<!-- Número da issue, ex.: Closes conloq/mash#32. Use Fixes para bug. -->
+Closes #<!-- Número da issue deste repo, ex.: Closes #32. Issue em outro repo: Closes conloq/<repo>#32. Issue antiga que ainda está na mash: Closes conloq/mash#32. Use Fixes para bug. -->
 
 ## Descrição das Alterações
 
