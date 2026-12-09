@@ -104,21 +104,20 @@ def _pr_events(
         if not pr.get("merged_at"):
             continue
         links = link_pull_request_to_issue(pr)
-        planning_links = [link for link in links if link["repository"] == "conloq/mash"]
-        if not planning_links:
-            continue
-        # One PR is one evidence event; list the first explicit planning Issue as target.
-        link = planning_links[0]
-        item = next(
+        # One PR is one evidence event; the target is the first referenced Issue
+        # that is an item of the Project, in whatever repository it lives.
+        match = next(
             (
-                value
+                (link, value)
+                for link in links
                 for value in project_items.values()
                 if value.get("repository") == link["repository"] and value.get("number") == link["number"]
             ),
             None,
         )
-        if not item:
+        if not match:
             continue
+        link, item = match
         key = f"pr_merged:{pr.get('repository')}:{pr.get('number')}:{pr.get('merged_at')}"
         if key in sent_keys:
             continue

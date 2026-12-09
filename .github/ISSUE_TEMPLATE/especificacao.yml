@@ -50,7 +50,7 @@ body:
       description: |
         Rota e respostas no padrão `{ "message": ... }` / `{ "error": ... }`, JSON em camelCase.
         Sem rota? Escreva "Não se aplica" e o motivo.
-      value: |
+      placeholder: |
         ```http
         MÉTODO /rota
         Authorization: Bearer <token>
@@ -82,7 +82,7 @@ body:
     attributes:
       label: Critérios de aceitação
       description: Resultado que dá para observar. Um por linha.
-      value: |
+      placeholder: |
         - [ ] Dado ..., quando ..., então ...
     validations:
       required: true

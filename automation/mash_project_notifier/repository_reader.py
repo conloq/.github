@@ -9,6 +9,7 @@ _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z")
 _URL_ISSUE_RE = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/issues/(\d+)")
 _QUALIFIED_RE = re.compile(r"\b([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#(\d+)\b")
 _LOCAL_RE = re.compile(r"(?<![\w/])#(\d+)\b")
+_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 
 def _parse_timestamp(value: str) -> datetime:
@@ -51,11 +52,13 @@ def read_pull_requests(
 def link_pull_request_to_issue(pr: dict[str, Any]) -> list[dict[str, Any]]:
     """Resolve only explicit Issue references from a PR.
 
-    A bare ``#N`` is local to the planning repository only. Cross-repository
-    PRs must use ``owner/repo#N`` or a full GitHub Issue URL.
+    A bare ``#N`` is an Issue of the PR's own repository: each Issue lives in
+    the repository where the code changes. Another repository needs
+    ``owner/repo#N`` or a full GitHub Issue URL. HTML comments are template
+    hints, not references, and are dropped before parsing.
     """
     repository = str(pr.get("repository") or "")
-    text = f"{pr.get('title') or ''}\n{pr.get('body') or ''}"
+    text = _HTML_COMMENT_RE.sub("", f"{pr.get('title') or ''}\n{pr.get('body') or ''}")
     found: list[dict[str, Any]] = []
     seen: set[tuple[str, int]] = set()
 
@@ -69,7 +72,7 @@ def link_pull_request_to_issue(pr: dict[str, Any]) -> list[dict[str, Any]]:
         add(f"{owner}/{repo}", number)
     for repo, number in _QUALIFIED_RE.findall(text):
         add(repo, number)
-    if repository == "conloq/mash":
+    if repository:
         for number in _LOCAL_RE.findall(text):
             add(repository, number)
     return found

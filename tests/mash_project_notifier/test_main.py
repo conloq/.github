@@ -108,6 +108,26 @@ def test_backend_pr_is_evidence_for_planning_issue_without_changing_task_count()
     assert plan["metrics"]["remaining"] == 1
 
 
+def test_frontend_pr_closing_its_own_issue_is_evidence_for_that_project_item():
+    project_item = {**item("item-45", "ready", "Ready"), "repository": "conloq/frontend", "number": 45}
+    pull_requests = [
+        {
+            "repository": "conloq/frontend",
+            "number": 12,
+            "title": "Tela de receitas",
+            "body": "Closes #45<!-- ex.: Closes conloq/mash#32 -->",
+            "url": "https://github.com/conloq/frontend/pull/12",
+            "merged_at": "2026-09-01T18:00:00Z",
+        }
+    ]
+
+    events = _pr_events(pull_requests, {"item-45": project_item}, set())
+
+    assert len(events) == 1
+    assert events[0]["target_repository"] == "conloq/frontend"
+    assert events[0]["target_issue_number"] == 45
+
+
 def test_unlinked_backend_pr_is_not_assigned_to_a_project_task():
     events = _pr_events(
         [{
