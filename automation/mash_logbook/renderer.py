@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import date, datetime
 
+from .classifier import short_ref
 from .collector import Entry
 from .llm import Summary
 
@@ -19,7 +20,7 @@ def facts(entries: list[Entry]) -> list[str]:
     linhas = []
     for e in entries:
         pr = f"PR #{e.pull[0]}" if e.pull else "-"
-        linhas.append(f"{_dia(e.date)} | {e.frente} | {e.author} | {e.type} | {e.message} | {', '.join(e.issues) or '-'} | {pr}")
+        linhas.append(f"{_dia(e.date)} | {e.frente} | {e.author} | {e.type} | {e.message} | {', '.join(short_ref(i) for i in e.issues) or '-'} | {pr}")
     return linhas
 
 
@@ -36,7 +37,7 @@ def plain_summary(entries: list[Entry]) -> str:
         "Frentes: " + ", ".join(f"{f} ({n})" for f, n in frentes.most_common()) + ".",
     ]
     if issues:
-        partes.append("Issues citadas: " + ", ".join(i.replace("conloq/mash", "") for i in issues) + ".")
+        partes.append("Issues citadas: " + ", ".join(short_ref(i) for i in issues) + ".")
     return " ".join(partes)
 
 
@@ -61,7 +62,7 @@ def render_week(entries: list[Entry], since: date, until: date, summary: Summary
     out += ["## Commits", "", "| Data | Frente | Responsável | Tipo | Mensagem | Arquivos | Issues | PR |", "|---|---|---|---|---|---|---|---|"]
     for e in entries:
         msg = e.message.replace("|", "/")
-        issues = ", ".join(i.replace("conloq/mash", "") for i in e.issues) or "-"
+        issues = ", ".join(short_ref(i) for i in e.issues) or "-"
         pr = f"{e.repository}#{e.pull[0]}" if e.pull else "-"
         out.append(f"| {_dia(e.date)} | {e.frente} | {e.author} | {e.type} | {msg} | {e.files} (+{e.additions}/-{e.deletions}) | {issues} | {pr} |")
     if failures:

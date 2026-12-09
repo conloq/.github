@@ -15,7 +15,7 @@ def test_render_without_ai_uses_plain_summary_and_marks_it():
     assert md.startswith("# Diário de Bordo: 08/10 a 14/10/2026")
     assert "1 commits de 1 pessoa(s): haimonvieira (1)." in md
     assert "Resumo gerado sem IA" in md
-    assert "| 13/10 | Backend | haimonvieira | Funcionalidade | feat: CORS (#66) | 2 (+10/-2) | #66 | conloq/Back-End#8 |" in md
+    assert "| 13/10 | Backend | haimonvieira | Funcionalidade | feat: CORS (#66) | 2 (+10/-2) | mash#66 | conloq/Back-End#8 |" in md
 
 
 def test_render_with_ai_names_the_provider_and_asks_for_review():

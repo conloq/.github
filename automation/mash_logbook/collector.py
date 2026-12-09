@@ -75,15 +75,16 @@ def _entry(client, repo: str, item: dict, aliases: dict[str, str]) -> Entry | No
     stats = detail.get("stats") or {}
     pulls = client.rest("GET", f"/repos/{repo}/commits/{sha}/pulls") or []
     pull = (pulls[0]["number"], classifier.sanitize(pulls[0].get("title") or "")) if pulls else None
+    date = (commit.get("author") or {}).get("date") or ""
     return Entry(
         repository=repo,
         sha=sha,
-        date=(commit.get("author") or {}).get("date") or "",
+        date=date,
         author=classifier.sanitize(author),
         message=classifier.first_line(message),
         type=classifier.commit_type(message),
         frente=classifier.frente(repo),
-        issues=tuple(classifier.issue_refs(message)),
+        issues=tuple(classifier.issue_refs(message, repo, date)),
         files=len(detail.get("files") or []),
         additions=int(stats.get("additions") or 0),
         deletions=int(stats.get("deletions") or 0),
