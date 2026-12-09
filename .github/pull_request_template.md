@@ -1,27 +1,54 @@
-## Tipo de Alteração
+## Issue
+
+Closes #<!-- número da issue deste repo. Issue em outro repo: conloq/<repo>#número. Use Fixes para bug. -->
+
+## Tipo de alteração
 
 - [ ] Nova funcionalidade (`feat`)
 - [ ] Correção de bug (`fix`)
 - [ ] Refatoração ou melhoria técnica (`refactor`)
-- [ ] Atualização de documentação (`docs`)
+- [ ] Documentação (`docs`)
+- [ ] Infra, CI ou config (`chore`/`ci`)
 
-## Issue Relacionada
+## O que mudou
 
-Closes #<!-- Número da issue deste repo, ex.: Closes #32. Issue em outro repo: Closes conloq/<repo>#32. Use Fixes para bug. -->
+<!-- Duas ou três linhas. O detalhe está no diff. -->
 
-## Descrição das Alterações
+## Critérios -> evidência
 
-<!-- Descreva de forma concisa o que foi desenvolvido ou corrigido nesta entrega. -->
+<!-- Um item por Critério de Aceitação da issue, na mesma ordem. Sem token, senha nem dado real. -->
 
-## Checklist da Definição de Pronto (DoD)
+| Critério | Status | Evidência |
+|---|---|---|
+| <!-- copie o critério --> | feito / parcial / não verificado | <!-- saída de comando, método + rota + status + JSON, ou captura de tela --> |
 
-- [ ] O código foi executado sem erros ou warnings no console.
-- [ ] A mudança cobre só o escopo da issue, sem "caronas".
-- [ ] Validação manual feita nos caminhos de sucesso e de erro, com a evidência registrada na conloq/mash#41 quando a mudança cria ou altera rota.
-- [ ] Não há dados sensíveis (senhas, chaves de API, `.env`) nem `node_modules` incluídos nos commits.
-- [ ] As respostas seguem o contrato da issue: códigos HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro e JSON em camelCase.
-- [ ] A documentação da API (Swagger) e o README foram atualizados, se aplicável.
+## Documentação atualizada
 
-## Evidências de Teste
+<!-- Escolha um. PR com impacto em docs não declarado não está pronto. -->
 
-<!-- Backend: método, rota, status e JSON de resposta, sem token nem senha. Frontend: captura de tela. -->
+- [ ] Docs atualizadas nesta branch:
+  - <!-- ex.: config/swagger.json: PATCH /recipes/:id -->
+- [ ] `Docs: sem impacto`, porque <!-- uma linha -->
+
+Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
+
+## Checks rodados
+
+<!-- Comando e resultado real, colado da saída. O que não rodou fica "não verificado" com o motivo.
+     Back-End: não há teste automatizado (npm test é só um aviso). Rode npm run db:migrate e npm start e chame as rotas mudadas.
+     frontend: npm test, npm run lint, npm run format:check, npm run build. -->
+
+| Comando | Resultado |
+|---|---|
+| <!-- comando --> | <!-- saída ou "não verificado: motivo" --> |
+
+## DoD
+
+- [ ] Só o escopo da issue. Achados fora do escopo listados abaixo, não corrigidos aqui.
+- [ ] Se mexe em rota: respostas seguem o contrato da issue (status HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro, JSON em camelCase).
+- [ ] Sem segredos (`.env`, senha, chave) nem `node_modules` nos commits.
+- [ ] Diferença entre a issue e o código (`DIVERGENT`) listada abaixo, sem escolha silenciosa.
+
+## Fora do escopo encontrado / DIVERGENT
+
+<!-- Opcional. Bug ou divergência achada e NÃO corrigida aqui. -->
