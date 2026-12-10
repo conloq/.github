@@ -13,7 +13,7 @@ Atualizado em 10/12/2026, conferido no GitHub nesse dia.
 | **Haimon** (team lead) | Decide o que entra, revisa, faz merge. Única pessoa que diz "Done". |
 | **Team Lead** (agente no OpenBot) | Escreve e checa as issues, cuida do board, das docs e dos repos. |
 | **Agente dev** (Claude Code ou Codex) | Pega uma issue pronta, implementa e abre o PR. Para aí. |
-| **CI** (robô do GitHub) | Roda os testes em todo PR. Se ficar vermelho, o merge fica travado. |
+| **CI** (robô do GitHub) | Roda em todo PR. Back-End: formatação, migrations e testes. frontend: só lint e formatação (ainda não roda testes nem build). Se ficar vermelho, o merge fica travado. |
 
 ---
 
@@ -42,7 +42,9 @@ flowchart TD
   CI -- verde --> RV{Revisão humana<br/>contra a issue}
   RV -- faltou algo --> IMP
   RV -- ok --> MG[Merge na main]
-  MG --> DEP[Deploy no Render]
+  MG --> PROD{Vai pra produção?}
+  PROD -- não --> DONE
+  PROD -- sim --> DEP[Deploy no Render]
   DEP --> SM{Teste rápido em produção}
   SM -- quebrou --> RB[Volta a versão anterior] --> B
   SM -- ok --> DONE[Done com provas]
@@ -63,7 +65,7 @@ flowchart TD
 ### Fase B: implementar (agente dev)
 Regras fixas no `AGENTS.md` do Back-End e do frontend. O guia completo está em [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md).
 1. **Confere o carimbo:** o código mudou desde que a issue foi checada? Se mudou e não bate mais, **para e avisa**.
-2. **Issue diferente do código?** Marca `DIVERGENT` com prova e para naquele ponto. Nunca escolhe sozinho.
+2. **Issue diferente do código?** Marca `DIVERGENT` com prova e para naquele ponto. Nunca escolhe sozinho. O que a issue pede pra **criar** e ainda não existe não é `DIVERGENT`: é o trabalho planejado.
 3. **Só faz o que a issue pede.** Viu bug fora do escopo? Anota no PR, não mexe.
 4. **Branch curta**, commits pequenos, nunca direto na `main`, nunca lê `.env`.
 5. **Docs na mesma branch**, ou escreve `Docs: sem impacto` com o motivo.
@@ -73,8 +75,8 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O guia completo está em 
 ### Fase C: entrar na main (CI + revisão humana)
 1. O CI roda sozinho no PR. Vermelho = merge travado, até pra admin.
 2. Uma pessoa confere se o PR cumpre os critérios da issue.
-3. Merge, deploy, teste rápido em produção (`/health` e o fluxo que mudou).
-4. **Done só com provas:** PR mergeado, CI verde, deploy e teste em produção.
+3. Merge. Se a mudança vai pra produção: deploy e teste rápido em produção (`/health` e o fluxo que mudou).
+4. **Done só com provas:** PR mergeado, CI verde e, se foi pra produção, deploy e teste em produção.
 
 ---
 
@@ -90,7 +92,7 @@ flowchart LR
   end
   subgraph E2[Código quebrado]
     direction TB
-    b1[Agente roda testes local] --> b2[CI obrigatório na main] --> b3[Revisão humana] --> b4[Teste em produção + voltar versão]
+    b1[Agente roda testes local] --> b2[CI obrigatório na main<br/>frontend: só lint] --> b3[Revisão humana] --> b4[Teste em produção + voltar versão]
   end
   subgraph E3[Doc desatualizada]
     direction TB
