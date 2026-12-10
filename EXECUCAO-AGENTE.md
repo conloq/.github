@@ -2,13 +2,13 @@
 
 Como um agente de IA executa qualquer issue da Conloq/Mash. A issue diz **o que** fazer (formato GAPS: Contrato, Regras de Negócio, Como fazer, Fora do Escopo, Critérios de Aceitação, Evidências Esperadas, DoD). Este arquivo diz **como** executar. Vale para Back-End e frontend. As regras curtas estão na seção "Implementing an issue" do `AGENTS.md` de cada repo; este arquivo é o detalhe.
 
-Sem `gh` (ou sem login): leia a issue e os comentários pela API REST pública, `curl -s https://api.github.com/repos/conloq/<repo>/issues/<n>` e `.../issues/<n>/comments`.
+Sem `gh` (ou sem login): leia a issue e os comentários pela API REST pública, `curl -s https://api.github.com/repos/conloq/<repo>/issues/<n>` e `.../issues/<n>/comments?per_page=100`. Siga o cabeçalho `Link` até ler todas as páginas de comentários: decisão de escopo pode estar no último.
 
 Se este arquivo e a issue divergirem, a issue vale para o escopo e este arquivo vale para o método. Divergência entre a issue e o código não se resolve sozinho: vira `DIVERGENT` (passo 2).
 
 ```mermaid
 flowchart TD
-  A[1. Revalidar a issue<br/>contra o HEAD] -->|fonte mudou| X[PARAR e reportar]
+  A[1. Revalidar a issue<br/>contra o HEAD] -->|instrução não bate<br/>com o código| X[PARAR e reportar]
   A -->|ok| B[2. Ler Contrato e<br/>Regras de Negócio]
   B -->|diverge do código| D[DIVERGENT com evidência<br/>parar naquele ponto]
   B -->|ok| C[3. Recortar o escopo]
@@ -35,8 +35,9 @@ flowchart TD
 3. Se divergir, marque `DIVERGENT` no seu relatório com:
    - **Esperado:** o que a issue diz, com a seção.
    - **Atual:** o que o código faz, com `arquivo:linha` e SHA.
-4. Pare só no ponto divergente. Siga com o resto se ele não depender do ponto parado.
-5. Nunca escolha sozinho entre issue e código. Nunca mude o contrato por conveniência do código.
+4. Rota, função ou comportamento que a issue pede para **criar** e que ainda não existe é o trabalho planejado, não `DIVERGENT`. `DIVERGENT` é premissa velha ou comportamento existente que contradiz a issue.
+5. Pare só no ponto divergente. Siga com o resto se ele não depender do ponto parado.
+6. Nunca escolha sozinho entre issue e código. Nunca mude o contrato por conveniência do código.
 
 ## 3. Toque só no que a issue pede
 
@@ -81,10 +82,10 @@ Regras:
 
 Rode os comandos de `Evidências Esperadas` da issue e os checks do repo:
 
-| Repo     | Checks                                                                                                                                                        |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Back-End | `npm test`, `npm run format:check` (contra MySQL descartável quando o teste precisa de banco). O CI roda os mesmos checks no job `test-and-lint`, com Node 22 |
-| frontend | `npm test`, `npm run lint`, `npm run format:check`, `npm run build` (e `npm run build:css` quando mudou classe)                                               |
+| Repo     | Checks                                                                                                                                                                                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Back-End | `npm test`, `npm run format:check` (contra MySQL descartável quando o teste precisa de banco). Mudou rota: também `npm run db:migrate`, `npm start` e chamada de cada rota alterada. O CI roda `npm test` e `format:check` no job `test-and-lint`, com Node 22 |
+| frontend | `npm test`, `npm run lint`, `npm run format:check`, `npm run build` (e `npm run build:css` quando mudou classe)                                                                                                                                                |
 
 - Cole a saída real no PR, resumida no que prova o critério.
 - Check que você não rodou é **não verificado**. Diga isso e o motivo. Nunca escreva resultado que não viu.
@@ -100,7 +101,7 @@ Use o template do repo. Ele pede:
 - **Documentação atualizada:** os arquivos de doc alterados, ou `Docs: sem impacto` com o motivo.
 - **Checks rodados:** comando e resultado de cada um.
 
-Se o template não carregar (no clone ele não aparece sem `gh pr create`), o corpo do PR ainda traz: link da issue, o que mudou, docs atualizadas ou `Docs: sem impacto` com motivo, checks com saída real, lista de `não verificado` e fora do escopo. Evidência de rota vai no PR, não em outra issue.
+Se o template não carregar (no clone ele não aparece sem `gh pr create`), o corpo do PR ainda traz: link da issue, o que mudou, cada critério com a sua evidência, docs atualizadas ou `Docs: sem impacto` com motivo, checks com saída real, lista de `não verificado` e fora do escopo. Evidência de rota vai no PR, não em outra issue.
 
 ## 8. Pare no PR
 
