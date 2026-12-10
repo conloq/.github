@@ -22,7 +22,7 @@ O modelo segue o laboratório da aula 08 de GAPS (Auditoria de Pull Requests e R
 4. **Checklist da Definição de Pronto (DoD):** marque só o que foi feito. Item que não se aplica fica desmarcado, com uma nota.
 5. **Evidências de Teste:** JSON de resposta no backend, captura de tela no frontend. Sem token nem senha.
 
-Duas diferenças em relação ao modelo da aula, por decisão do projeto: a validação manual, registrada na issue conloq/mash#41, complementa os checks automáticos (não os substitui); e não há item de linter no checklist, porque o CI obrigatório de cada repositório já confere: no Back-End, `test-and-lint` roda a formatação (Prettier), as migrations e `npm test`; no frontend, `Lint and Format` roda lint e formatação.
+Duas diferenças em relação ao modelo da aula, por decisão do projeto: código novo ou alterado a partir de 10/12/2026 traz teste automático essencial (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido; detalhes em [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md)), e a validação manual da issue conloq/mash#41 fica só para tela e para o código anterior; e não há item de linter no checklist, porque o CI obrigatório de cada repositório já confere: no Back-End, `test-and-lint` roda a formatação (Prettier), as migrations e `npm test`; no frontend, `Lint and Format` roda lint e formatação.
 
 Quem revisa segue as cinco etapas da mesma aula: rastreabilidade com a issue, higiene do Git, qualidade do código, evidências e parecer (Comment, Request changes ou Approve).
 
