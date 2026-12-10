@@ -7,6 +7,8 @@ Repositório especial da organização [Conloq](https://github.com/conloq). O RE
 - [profile/README.md](profile/README.md): perfil público da organização.
 - [automation/](automation/): automação de notificações de sprint (GitHub Actions + Python).
 - [tests/](tests/): testes da automação.
+- [FLUXO.md](FLUXO.md): guia do fluxo de trabalho, da ideia ao Done, com as travas contra erro.
+- [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md): como um agente de IA executa uma issue.
 
 ## Modelo de Pull Request
 
@@ -20,7 +22,7 @@ O modelo segue o laboratório da aula 08 de GAPS (Auditoria de Pull Requests e R
 4. **Checklist da Definição de Pronto (DoD):** marque só o que foi feito. Item que não se aplica fica desmarcado, com uma nota.
 5. **Evidências de Teste:** JSON de resposta no backend, captura de tela no frontend. Sem token nem senha.
 
-Duas diferenças em relação ao modelo da aula, por decisão do projeto: a validação é manual, registrada na issue conloq/mash#41, no lugar dos testes automatizados; e não há item de linter, porque os repositórios não têm um configurado.
+Duas diferenças em relação ao modelo da aula, por decisão do projeto: a validação é manual, registrada na issue conloq/mash#41, no lugar dos testes automatizados; e não há item de linter no checklist, porque o lint e a formatação rodam no CI obrigatório de cada repositório (`test-and-lint` no Back-End, `Lint and Format` no frontend).
 
 Quem revisa segue as cinco etapas da mesma aula: rastreabilidade com a issue, higiene do Git, qualidade do código, evidências e parecer (Comment, Request changes ou Approve).
 
