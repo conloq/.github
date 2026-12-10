@@ -28,6 +28,7 @@ Read each repo’s `AGENTS.md` when present. Local entrypoints add repo-specific
 
 - Global entrypoint: [`PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md).
 - Shared-repo instructions: [`AGENTS.md`](./AGENTS.md).
+- How an agent executes an issue (method, docs, checks, PR): [`EXECUCAO-AGENTE.md`](./EXECUCAO-AGENTE.md).
 - Local entrypoints, when present: [Back-End](https://github.com/conloq/Back-End/blob/main/AGENTS.md), [frontend](https://github.com/conloq/frontend/blob/main/AGENTS.md), [landing page](https://github.com/conloq/landing-page-conloq/blob/main/AGENTS.md), and [institutional repo](https://github.com/conloq/conloq/blob/main/AGENTS.md).
 - Cross-repo architecture and evidence: [`documentation/geral/architecture.md`](https://github.com/conloq/documentation/blob/main/geral/architecture.md).
 - Context lifecycle: [`documentation/geral/context-lifecycle.md`](https://github.com/conloq/documentation/blob/main/geral/context-lifecycle.md).
