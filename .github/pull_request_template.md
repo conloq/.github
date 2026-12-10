@@ -35,7 +35,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 ## Checks rodados
 
 <!-- Comando e resultado real, colado da saída. O que não rodou fica "não verificado" com o motivo.
-     Back-End: não há teste automatizado (npm test é só um aviso). Rode npm run db:migrate e npm start e chame as rotas mudadas.
+     Back-End: npm test, npm run format:check (MySQL descartável quando o teste precisa de banco). Mexeu em rota: chame a rota e cole a resposta.
      frontend: npm test, npm run lint, npm run format:check, npm run build. -->
 
 | Comando | Resultado |
