@@ -69,7 +69,7 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O guia completo está em 
 3. **Só faz o que a issue pede.** Viu bug fora do escopo? Anota no PR, não mexe.
 4. **Branch curta**, commits pequenos, nunca direto na `main`, nunca lê `.env`.
 5. **Docs na mesma branch**, ou escreve `Docs: sem impacto` com o motivo.
-6. **Roda os testes e cola a saída real.** Teste que não rodou é "não verificado", nunca "passou".
+6. **Escreve o teste essencial** (rota: sucesso + erro principal; lógica do frontend: válido + inválido), **roda os testes e cola a saída real.** Teste que não rodou é "não verificado", nunca "passou".
 7. **Abre o PR e para.** Não faz merge, não mexe no board.
 
 ### Fase C: entrar na main (CI + revisão humana)

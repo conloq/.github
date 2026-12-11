@@ -53,6 +53,21 @@ flowchart TD
 - Não leia `.env`. Use `.env.example`.
 - Migration só em banco descartável. Nunca em banco compartilhado ou de produção.
 
+### Teste novo: só o essencial
+
+Vale para código novo ou alterado a partir de 10/12/2026. Código antigo que você não tocou não precisa ganhar teste.
+
+| Mudou | Teste obrigatório | Como |
+|---|---|---|
+| Rota do Back-End (nova ou alterada) | 1 teste do sucesso + 1 teste do erro principal que a issue pede (ex.: 400, 404, 409) | `node:test` + `fetch` em `test/<assunto>.test.js`, no mesmo jeito do `test/smoke.test.js` |
+| Lógica pura no frontend (validação, cálculo, formatação em `src/services/`) | 1 teste do caso válido + 1 do inválido | `node:test` em `scripts/`, como o teste de `validarRampa` |
+| Tela do frontend | nenhum teste novo; o CI roda `npm run build` e a evidência é a captura de tela | |
+| Só docs, CI ou config | nenhum | |
+
+- Não instale biblioteca de teste nova, não crie meta de cobertura, não escreva teste para código fora da issue.
+- O teste nasce dos Critérios de Aceitação: cada critério sobre comportamento de rota tem pelo menos um teste.
+- Escreva o teste, veja ele **falhar** sem a sua mudança quando der, e passar com ela.
+
 ## 5. Atualize a documentação ANTES de abrir o PR
 
 Mudou algo que está documentado: atualize na **mesma branch**. Nada documentado mudou: diga isso no PR, com o motivo em uma linha.

@@ -45,6 +45,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 ## DoD
 
 - [ ] Só o escopo da issue. Achados fora do escopo listados abaixo, não corrigidos aqui.
+- [ ] Código novo com teste (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido). Tela, docs ou config: N/A.
 - [ ] Se mexe em rota: respostas seguem o contrato da issue (status HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro, JSON em camelCase).
 - [ ] Sem segredos (`.env`, senha, chave) nem `node_modules` nos commits.
 - [ ] Diferença entre a issue e o código (`DIVERGENT`) listada abaixo, sem escolha silenciosa.
