@@ -16,7 +16,7 @@ Atualizado em 11/12/2026 com as decisões do Haimon de 10/12/2026. Estado do Git
 | **Team Lead** (agente do Haimon) | Checa a issue Draft contra o código, escreve a linha do carimbo, cuida do board, das docs e dos repos, prepara a revisão. |
 | **Quem implementa** | Agentes do Haimon e os colegas, sozinhos ou com os agentes deles (Claude Code, Codex...). Pega uma issue Ready, implementa e abre o PR com `Closes #N`. Não faz merge do próprio PR sem a aprovação de outra pessoa. |
 | **Revisor** | Outra pessoa do time, nunca o autor do PR. Aprova ou pede mudança contra os critérios da issue. |
-| **CI** (robô do GitHub) | Roda em todo PR. Back-End: formatação, migrations e testes. frontend: hoje o obrigatório é só lint e formatação (veja a seção 6). Se ficar vermelho, o merge fica travado. |
+| **CI** (robô do GitHub) | Roda em todo PR. Back-End: formatação, migrations e testes. frontend: lint e formatação, testes (`npm test`) e build (`npm run build`). Se ficar vermelho, o merge fica travado. |
 | **Board** (automação do GitHub) | PR mergeado com `Closes #N` fecha a issue e move o item para Done. |
 
 ---
@@ -59,7 +59,7 @@ flowchart TD
 ### Fase A: preparar a issue (Haimon escreve, Team Lead checa)
 1. **Procura duplicata.** Se já existe issue sobre isso (aberta ou fechada), melhora ela em vez de criar outra.
 2. **Issue nasce Draft no GitHub**, no repo onde o código muda, pelo template "Especificação". O template obriga os campos. **Ninguém pega issue Draft.**
-3. **Checagem 1:** a issue tem problema, critérios de aceite, o que está fora do escopo e como provar?
+3. **Checagem 1:** a issue tem problema, critérios de aceite, "Checklist de Definição de Pronto (DoD)" com os critérios técnicos daquela entrega, o que está fora do escopo e como provar?
 4. **Checagem 2:** o Team Lead tenta *provar que a issue está errada* olhando o código, o banco e as outras issues. Rota, campo ou valor errado segura o Ready até a issue ser corrigida.
 5. Coisa que ninguém sabe ainda fica em "Pendências" como `A CONFIRMAR`, e a issue continua Draft.
 6. **Carimbo e Ready.** Passou nas duas checagens: o Team Lead escreve na issue a linha `Validada em <sha> (<data>)`, com a versão da `main` em que checou, e a issue vai para Ready.
@@ -95,7 +95,7 @@ flowchart LR
   end
   subgraph E2[Código quebrado]
     direction TB
-    b1[Teste mínimo no PR<br/>rota: sucesso + erro; tela: build + print] --> b2[CI obrigatório na main<br/>frontend: hoje só lint] --> b3[1 aprovação de outra pessoa] --> b4[Teste em produção na entrega da sprint]
+    b1[Teste mínimo no PR<br/>rota: sucesso + erro; tela: build + print] --> b2[CI obrigatório na main<br/>frontend: lint, teste e build] --> b3[1 aprovação de outra pessoa] --> b4[Teste em produção na entrega da sprint]
   end
   subgraph E3[Doc desatualizada]
     direction TB
@@ -134,34 +134,31 @@ Texto é conselho: o agente pode ignorar. **O CI obrigatório é a única trava 
 
 ---
 
-## 5. O que trava de verdade hoje (conferido só lendo em 11/12/2026, 16:30, Brasília)
+## 5. O que trava de verdade hoje (conferido pela API em 12/12/2026, Brasília)
 
 | Trava | Back-End | frontend |
 |---|---|---|
 | Regras no `AGENTS.md` + `CLAUDE.md` | ✓ | ✓ |
 | Template do PR (vem do `conloq/.github`) | ✓ | ✓ |
 | Template de issue "Especificação" (vem do `conloq/.github`) | ✓ | ✓ |
-| CI roda em todo PR | ✓ `test-and-lint`: instala, formatação, migrations ida e volta, testes (Node 22) | ✓ `Lint and Format`: lint e formatação; `test-and-build.yml` existe, mas não é obrigatório |
-| CI obrigatório na `main` | ✓ | ✓ só `Lint and Format` |
+| CI roda em todo PR | ✓ `test-and-lint`: instala, formatação, migrations ida e volta, testes (Node 22) | ✓ `Lint and Format`: lint e formatação; `Test and Build`: `npm ci`, `npm test`, `npm run build` |
+| CI obrigatório na `main` | ✓ | ✓ `Lint and Format` e `Test and Build` |
 | Vale até pra admin | ✓ | ✓ |
 | Sem force push na `main` | ✓ | ✓ |
 | Conversas do PR resolvidas antes do merge | ✓ | ✓ |
 | Aprovação cai com commit novo | ✓ | ✓ |
-| 1 aprovação exigida | ✗ (0) | ✗ (0) |
+| 1 aprovação exigida | ✓ | ✓ |
 
-Board (Project #2): issue fechada e PR mergeado movem o item para Done (✓). Status Draft ainda não existe (✗).
+Board (Project #2): issue fechada e PR mergeado movem o item para Done (✓). Status Draft existe desde 12/12/2026 (✓); quem adiciona a issue ao board põe Draft.
 
 ---
 
 ## 6. Buracos que ainda existem
 
-As três primeiras linhas já são regra decidida em 10/12/2026, mas o GitHub ainda **não** força. As outras ainda não têm decisão.
+Nenhuma destas linhas tem decisão ainda. As três regras de 10/12/2026 que faltavam no GitHub (1 aprovação, `npm test` e `npm run build` obrigatórios no frontend, Status Draft) foram ligadas em 12/12/2026.
 
 | Buraco | Risco | Como fechar |
 |---|---|---|
-| **1 aprovação decidida, GitHub exige 0** | um PR com CI verde entra sem ninguém revisar | ligar 1 aprovação na proteção da `main` do Back-End e do frontend (os 4 do time têm permissão de escrita, então conseguem aprovar) |
-| **frontend: `npm test` e `npm run build` decididos, mas não obrigatórios** | tela quebrada passa se o lint estiver ok | marcar o job do `test-and-build.yml` como check obrigatório |
-| **Status Draft decidido, não existe no board** | issue nova cai em Backlog e parece pronta para pegar | criar a opção Draft no Status do Project #2 |
 | Carimbo escrito à mão | esquecer a linha ou não reconferir | proposta, não decidida: campo "Arquivos que toca", check de CI com `git log <sha>..HEAD -- <arquivos>` e Action que escreve a linha |
 | Branch não precisa estar atualizada com a `main` | dois PRs verdes juntos podem quebrar | ligar "require branches to be up to date" |
 | Teste em produção e voltar versão | manual, só na entrega da sprint | depois, se der tempo |

@@ -1,6 +1,6 @@
 # Formulário padrão da org: vale para todo repo da conloq sem .github/ISSUE_TEMPLATE próprio.
 # A issue nasce no repo onde o código muda (frontend, Back-End, database...).
-# Fonte do fluxo: specs/README.md e specs/_modelo.md no repo de coordenação. Mudou uma seção lá, mude aqui.
+# Fonte do fluxo: FLUXO.md deste repo. Mudou uma seção do formulário, mude a fase A do FLUXO.md junto.
 # labels: só pega se a label existir no repo (type:*, scope:*, epic). Repo novo precisa das mesmas 7.
 # Sem `projects`: a issue entra no Project #2 quando vira sub-issue de um épico que já está nele.
 
@@ -13,6 +13,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        **A issue nasce Draft.** No board (Project #2) o Status fica `Draft` e ninguém pega issue Draft.
+        Ela só vai a `Ready` depois que o Team Lead confere contra o código e escreve na issue a linha `Validada em <sha> (<data>)`.
+
         Escreva só o que tem fonte (código na `main`, issue, decisão no roteiro conloq/documentation#56).
         O que você não conferiu vai em **Pendências** como `A CONFIRMAR`.
         Não escreva Sprint, data de entrega ou "depois do depósito": isso vence e vai nos campos do board.
@@ -84,6 +87,22 @@ body:
       description: Resultado que dá para observar. Um por linha.
       placeholder: |
         - [ ] Dado ..., quando ..., então ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: Checklist de Definição de Pronto (DoD)
+      description: |
+        Critérios técnicos verificáveis desta entrega (GAPS, AT1 e AT2). Não repete os critérios de aceitação
+        e não troca o DoD do time. Rota ou lógica nova traz o teste do sucesso e o do erro principal (EXECUCAO-AGENTE.md, "Teste novo").
+      value: |
+        - [ ] Teste do sucesso e do erro principal de cada critério de comportamento (ou "Não se aplica" e o motivo)
+        - [ ] CI obrigatório verde
+        - [ ] Docs afetadas atualizadas na mesma branch, ou "Docs: sem impacto" com o motivo no PR
+        - [ ] Evidências esperadas coladas no PR
+        - [ ] 1 aprovação de outra pessoa
     validations:
       required: true
 
