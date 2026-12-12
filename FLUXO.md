@@ -57,8 +57,8 @@ flowchart TD
 ## 3. Passo a passo, em palavras simples
 
 ### Fase A: preparar a issue (Haimon escreve, Team Lead checa)
-1. **Procura duplicata.** Se já existe issue sobre isso (aberta ou fechada), melhora ela em vez de criar outra.
-2. **Issue nasce Draft no GitHub**, no repo onde o código muda, pelo template "Especificação". O template obriga os campos. **Ninguém pega issue Draft.**
+1. **Procura duplicata.** Se já existe issue aberta sobre isso, melhora ela em vez de criar outra. Se a parecida está fechada (o bug voltou, por exemplo), abre uma issue nova, que nasce Draft e cita a antiga (`Relacionada a conloq/<repo>#N`).
+2. **Issue nasce Draft no GitHub**, no repo onde o código muda, pelo template "Especificação". O template obriga os campos. **Ninguém pega issue Draft, nem issue sem a linha `Validada em <sha> (<data>)`, em qualquer status.**
 3. **Checagem 1:** a issue tem problema, critérios de aceite, "Checklist de Definição de Pronto (DoD)" com os critérios técnicos daquela entrega, o que está fora do escopo e como provar?
 4. **Checagem 2:** o Team Lead tenta *provar que a issue está errada* olhando o código, o banco e as outras issues. Rota, campo ou valor errado segura o Ready até a issue ser corrigida.
 5. Coisa que ninguém sabe ainda fica em "Pendências" como `A CONFIRMAR`, e a issue continua Draft.
@@ -72,7 +72,7 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O guia completo está em 
 4. **Branch curta**, commits pequenos, nunca direto na `main`, nunca lê `.env`.
 5. **Docs na mesma branch**, ou escreve `Docs: sem impacto` com o motivo.
 6. **Código novo traz o teste mínimo** (tabela "Teste novo" do [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md)). Rota nova ou alterada: 1 teste do sucesso + 1 do erro principal, ligados aos critérios de aceite. Lógica pura do frontend: 1 caso válido + 1 inválido. Tela: nenhum teste novo, vale o build no CI e a captura de tela no PR. Código antigo que o PR não tocou fica sem teste por enquanto. **Roda os testes e cola a saída real.** Teste que não rodou é "não verificado", nunca "passou".
-7. **Abre o PR com `Closes #N` e para.** Não aprova nem faz merge do próprio PR, não mexe no board.
+7. **Abre o PR com `Closes #N` e para.** Issue de outro repo: `Closes conloq/<repo>#N`. Não aprova nem faz merge do próprio PR, não mexe no board.
 
 ### Fase C: entrar na main (CI + 1 aprovação)
 1. O CI roda sozinho no PR. Vermelho = merge travado, até pra admin.
