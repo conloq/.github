@@ -1,6 +1,6 @@
 # Guia do fluxo de trabalho do Mash (Conloq)
 
-Atualizado em 11/12/2026 com as decisões do Haimon de 10/12/2026. Estado do GitHub conferido só lendo em 11/12/2026, 16:30 (Brasília).
+Atualizado em 12/12/2026 com as decisões do Haimon de 10/12/2026. Estado do GitHub conferido pela API em 12/12/2026 (Brasília).
 
 **Em uma frase:** toda tarefa vira uma issue no GitHub, nasce Draft, só vira Ready depois de checada contra o código, quem implementa trabalha numa branch, o robô de testes (CI) barra código quebrado, outra pessoa aprova, e o merge leva a issue para Done sozinho.
 

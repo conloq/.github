@@ -97,7 +97,7 @@ body:
       description: |
         Critérios técnicos verificáveis desta entrega (GAPS, AT1 e AT2). Não repete os critérios de aceitação
         e não troca o DoD do time. Rota ou lógica nova traz o teste do sucesso e o do erro principal (EXECUCAO-AGENTE.md, "Teste novo").
-      value: |
+      placeholder: |
         - [ ] Teste do sucesso e do erro principal de cada critério de comportamento (ou "Não se aplica" e o motivo)
         - [ ] CI obrigatório verde
         - [ ] Docs afetadas atualizadas na mesma branch, ou "Docs: sem impacto" com o motivo no PR
