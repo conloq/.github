@@ -23,7 +23,7 @@ flowchart TD
 ## 1. Revalide a issue antes de tocar no código
 
 1. Atualize as refs sem integrar: `git fetch origin`. Trabalhe a partir de `origin/main`.
-2. Ache na issue o SHA ou a data em que ela foi validada. Liste os arquivos, rotas, models e migrations que ela cita (inclusive em `Como fazer`).
+2. Ache na issue a linha `Validada em <sha> (<data>)`, escrita pelo Team Lead quando a issue foi a Ready. Liste os arquivos, rotas, models e migrations que ela cita (inclusive em `Como fazer`).
 3. Veja se algum deles mudou depois disso: `git log --oneline <sha>..origin/main -- <arquivos citados>`.
 4. Se mudou, ou se a issue não tem SHA: releia cada arquivo citado em `origin/main` e confira cada instrução da issue contra ele.
 5. Se uma instrução não bate mais com o código: **pare e reporte**. Não implemente. Informe o arquivo, o commit que mudou e a instrução afetada.
@@ -91,7 +91,7 @@ Regras:
 - Docs descrevem o código como ele está na sua branch. Não copie status de issue nem de sprint para doc.
 - O contrato decidido mora na issue. Se a sua mudança exigiria mudar o contrato, isso é `DIVERGENT` (passo 2), não atualização de doc.
 - Doc em **outro** repositório (`conloq/documentation`, `conloq/database`, outro repo de produto): não edite nesse PR. Liste em "Impacto em outro repo" no PR. O Team Lead propaga.
-- O estado do projeto (`ESTADO-PROJETO.md`) é do Team Lead, depois do merge. Não é passo do agente.
+- O estado do projeto mora no board (Project #2) e no roteiro `conloq/documentation#56`. Quem atualiza é o Team Lead, depois do merge. Não é passo do agente.
 
 ## 6. Rode os checks e cole a saída real
 
