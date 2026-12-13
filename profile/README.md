@@ -46,18 +46,9 @@ Repositórios relacionados:
 
 ## Fluxo de trabalho
 
-1. Consultar a Issue e confirmar o escopo da tarefa.
-2. Atualizar a branch local `main` antes de começar.
-3. Criar uma branch própria para a alteração.
-4. Fazer somente as mudanças relacionadas à tarefa.
-5. Executar os testes e as validações disponíveis.
-6. Criar commits seguindo o padrão de Conventional Commits.
-7. Enviar a branch e abrir um Pull Request para `main`.
-8. A revisão de outro integrante é recomendada, mas não é aprovação obrigatória para merge.
-9. Corrigir comentários pertinentes e resolver conversas quando exigido pelas proteções/rulesets atuais; consulte o GitHub ao vivo.
-10. Fazer merge por integrante autorizado somente após os checks e critérios de proteção vigentes serem atendidos; confirme-os ao vivo.
+O fluxo do time, da issue ao Done, está em [FLUXO.md](https://github.com/conloq/.github/blob/main/FLUXO.md). Quem implementa (pessoa ou agente de IA) segue [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md). Decisões e DoD do projeto: [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56).
 
-Não enviar commits diretamente para `main`.
+Em resumo: só pega issue `Ready` com a linha `Validada em <sha> (<data>)` no corpo; branch a partir da `main`; PR com `Closes #N`; CI verde e 1 aprovação de outra pessoa, que não seja o autor. Nunca enviar commits diretamente para `main`.
 
 ## Padrão de commits
 
@@ -113,15 +104,13 @@ feat!: alterar contrato de resposta do login
 
 ## Padrão de branches
 
-O nome da branch deve seguir o formato:
+O nome da branch segue o formato, sempre com o número da issue:
 
 ```text
-<tipo>/<descricao-curta>
+<tipo>/<N>-<descricao-curta>
 ```
 
-Use letras minúsculas, palavras separadas por hífen e uma descrição específica.
-
-Quando fizer sentido, inclua o número da Issue:
+Use letras minúsculas e palavras separadas por hífen. Exemplos:
 
 ```text
 feat/30-migrar-api
@@ -152,7 +141,7 @@ git commit -m "feat: implementar CRUD de lotes"
 git push -u origin feat/31-implementar-crud-lotes
 ```
 
-Depois, abrir um Pull Request para `main`, explicar o que foi alterado e informar como foi testado. Revisão por outro integrante é recomendada, mas aprovação humana obrigatória não é exigida.
+Depois, abrir um Pull Request para `main`, explicar o que foi alterado e informar como foi testado. O merge exige CI verde e 1 aprovação de outra pessoa do time.
 
 ## Pull Requests
 
@@ -163,7 +152,7 @@ Cada Pull Request deve:
 - informar os testes executados;
 - registrar limitações ou pendências;
 - evitar misturar Backend, Frontend, Design e Artigo sem necessidade;
-- passar pelos checks e gates efetivamente exigidos pelo repositório; revisão por outro integrante é recomendada, mas aprovação humana não é requisito obrigatório.
+- passar no CI obrigatório e ter 1 aprovação de outra pessoa do time, que não seja o autor (a aprovação cai com commit novo).
 
 Quando a alteração concluir uma Issue, usar uma referência apropriada no corpo do Pull Request, por exemplo:
 

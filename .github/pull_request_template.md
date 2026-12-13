@@ -44,14 +44,11 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 
 ## DoD
 
-<!-- Resumo do DoD do projeto. Fonte única: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Some também o DoD específico da issue. -->
+<!-- O DoD do projeto vale para todo PR e mora num lugar só: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Não há cópia aqui. -->
 
-- [ ] Só o escopo da issue. Achados fora do escopo listados abaixo, não corrigidos aqui.
-- [ ] Código novo com teste (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido). Tela: build no CI + captura de tela no PR. Só docs ou config: N/A.
-- [ ] Se mexe em rota: respostas seguem o contrato da issue (status HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro, JSON em camelCase).
-- [ ] Sem segredos (`.env`, senha, chave) nem `node_modules` nos commits.
-- [ ] Sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`).
-- [ ] Diferença entre a issue e o código (`DIVERGENT`) listada abaixo, sem escolha silenciosa.
+- [ ] Conferi item por item o [DoD do projeto](https://github.com/conloq/documentation/issues/56) (seção "DoD do projeto (todo PR)"), inclusive a revisão do próprio diff (aula 08, etapa 3).
+- [ ] DoD específico desta entrega, copiado da seção "Checklist de Definição de Pronto (DoD)" da issue:
+  - [ ] <!-- item da issue -->
 
 ## Fora do escopo encontrado / DIVERGENT
 

@@ -3,14 +3,13 @@
 # Precedência: curso (aulas GAPS) > skills fatec-gaps* > overlay do Mash (só exceções documentadas)
 # > ciclo-desenvolvimento.md no repo de coordenação (fonte do fluxo) > FLUXO.md, EXECUCAO-AGENTE.md e templates (derivados).
 # Mudou uma seção do formulário, mude a fase A do FLUXO.md junto.
-# labels: só pega se a label existir no repo (type:*, scope:*, epic). Repo novo precisa das mesmas 7.
+# Sem `labels` fixas: a checagem 1 põe a label `type:` certa (feature, bugfix...) e a `scope:`. Repo novo precisa das mesmas 7 labels.
 # Sem `projects`: a issue entra no Project #2 quando vira sub-issue de um épico que já está nele.
 
 name: Especificação (história ou tarefa técnica)
 description: Issue que diz o resultado, o contrato e como conferir. Nasce como Draft.
 title: "[AREA] Verbo + resultado"
 type: Feature
-labels: ["type:feature"]
 body:
   - type: markdown
     attributes:
@@ -128,6 +127,18 @@ body:
       required: true
 
   - type: textarea
+    id: como-testar
+    attributes:
+      label: Como testar
+      description: Passos que quem implementa e quem revisa seguem para provar cada critério (comando, rota chamada, tela aberta).
+      placeholder: |
+        1. `npm test` (o caso novo de sucesso e o de erro passam)
+        2. `curl -X POST http://localhost:8080/rota -H "Authorization: Bearer <token>" -d '{...}'` responde 201
+        3. Abrir /tela, preencher X e ver Y
+    validations:
+      required: true
+
+  - type: textarea
     id: evidencias
     attributes:
       label: Evidências esperadas no PR
@@ -143,7 +154,7 @@ body:
       description: |
         `A CONFIRMAR` pode ficar enquanto a issue é Draft; precisa estar vazio para receber o carimbo.
         Contradiz o código? Registre `DIVERGENT` aqui, com o esperado e o atual (arquivo:linha); a issue fica Draft até a decisão.
-      value: |
+      placeholder: |
         - A CONFIRMAR: ... (dono: ...)
     validations:
       required: false

@@ -16,7 +16,7 @@ Atualizado em 12/12/2026 (Brasília): fluxo alinhado ao GAPS, da criação da is
 |---|---|
 | **Haimon** (coordenador do time) | Decide o que entra, discute cada issue com o Team Lead e dá o ok no texto final. Faz o merge dos PRs dos colegas depois da aprovação. PR aberto pela conta dele (inclusive pelos agentes dele) precisa da aprovação de outra pessoa do time; depois dela, o merge também é dele. |
 | **Team Lead** (agente do Haimon) | Coleta os fatos no código, escreve a issue, faz as checagens 1 e 2, publica, escreve o carimbo e muda o Status, sempre com ok do Haimon. Cuida do board, das docs e prepara a revisão. |
-| **Quem implementa** | Agentes do Haimon e os colegas, sozinhos ou com os agentes deles (Claude Code, Codex...). Pega uma issue Ready, implementa e abre o PR com `Closes #N`. Não aprova nem faz merge do próprio PR. |
+| **Quem implementa** | Agentes do Haimon e os colegas, sozinhos ou com os agentes deles (Claude Code, Codex...). Pega uma issue Ready, implementa e abre o PR com `Closes #N`. A pessoa responsável pela issue move o item para In progress ao criar a branch e para In review ao abrir o PR; agente de IA não move coluna, quem dirige o agente move. Não aprova nem faz merge do próprio PR. |
 | **Revisor** | Outra pessoa do time, nunca o autor do PR. Dá o parecer pelo mapa da aula 08 (seção 3, fase C). |
 | **CI** (robô do GitHub) | Roda em todo PR. Back-End: formatação, migrations e testes. frontend: lint e formatação, testes (`npm test`) e build (`npm run build`). Se ficar vermelho, o merge fica travado. |
 | **Board** (automação do GitHub) | PR mergeado com `Closes #N` fecha a issue e move o item para Done. |
