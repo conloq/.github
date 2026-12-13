@@ -8,7 +8,21 @@ Atualizado em 13/12/2026 (Brasília): merge sem aprovação obrigatória. Antes,
 
 **O fluxo vive no GitHub.** Colegas e os agentes deles só enxergam issue, board, `AGENTS.md`, templates e CI. Nada fica só na pasta de alguém.
 
-**Vale para todos os repos do Mash:** `conloq/Back-End`, `conloq/frontend`, `conloq/database`, `conloq/documentation`, `conloq/landing-page-conloq` e `conloq/.github`. **Sem aprovação obrigatória** (Haimon, 13/12/2026): nenhum PR precisa de aprovação para o merge. Vale PR + CI verde onde houver CI obrigatório; no repo sem CI obrigatório (ou PR que não dispara check), o merge segue sem esperar check. Revisão de outra pessoa é opcional; quando acontecer, segue o mapa da aula 08 (seção 3, fase C).
+**Vale para todos os repos do Mash:** `conloq/Back-End`, `conloq/frontend`, `conloq/database`, `conloq/documentation`, `conloq/landing-page-conloq`, `conloq/mash-prototipo-iodo` e `conloq/.github`, sem fluxo próprio em nenhum. Em todos: issue pelo template, branch `<tipo>/<N>-<descricao-curta>` e PR com `Closes #N`. `conloq/mash` é o sistema legado: nada novo vai para lá. **Sem aprovação obrigatória** (Haimon, 13/12/2026): nenhum PR precisa de aprovação para o merge. Vale PR + CI verde onde houver CI obrigatório; no repo sem CI obrigatório (ou PR que não dispara check), o merge segue sem esperar check. Revisão de outra pessoa é opcional; quando acontecer, segue o mapa da aula 08 (seção 3, fase C).
+
+**Onde criar a issue** (tipo de mudança → repo):
+
+| Tipo de mudança | Repo |
+|---|---|
+| Rota, regra ou teste da API; migration do schema (fica em `Back-End/migrations`) | `conloq/Back-End` |
+| Tela, componente ou lógica do navegador | `conloq/frontend` |
+| Banco: MER, SQL de referência e documentação do schema | `conloq/database` |
+| Landing page | `conloq/landing-page-conloq` |
+| Documento (artigo, artefatos, pitch, IHC, design), épico e roadmap | `conloq/documentation` |
+| Demo de visão do teste de iodo para a banca | `conloq/mash-prototipo-iodo` |
+| Template, perfil da org, este guia, automações do Project | `conloq/.github` |
+
+Entrega com rota e tela: uma issue em cada repo, no mesmo épico, a tela `blocked by` a rota.
 
 ---
 
