@@ -1,6 +1,6 @@
 # Execução de issue por agente
 
-Como um agente de IA executa qualquer issue da Conloq/Mash. A issue diz **o que** fazer (formato GAPS: Contrato, Regras de Negócio, Como fazer, Fora do Escopo, Critérios de Aceitação, Evidências Esperadas, DoD). Este arquivo diz **como** executar. Vale para Back-End e frontend. As regras curtas estão na seção "Implementing an issue" do `AGENTS.md` de cada repo; este arquivo é o detalhe.
+Como um agente de IA executa qualquer issue da Conloq/Mash. A issue diz **o que** fazer (formato GAPS: Contrato, Regras de Negócio, Como fazer, Fora do Escopo, Critérios de Aceitação, Como testar, Evidências Esperadas, DoD). Este arquivo diz **como** executar. Vale para Back-End e frontend. As regras curtas estão na seção "Implementing an issue" do `AGENTS.md` de cada repo; este arquivo é o detalhe.
 
 Sem `gh` (ou sem login): leia a issue e os comentários pela API REST pública, `curl -s https://api.github.com/repos/conloq/<repo>/issues/<n>` e `.../issues/<n>/comments?per_page=100`. Siga o cabeçalho `Link` até ler todas as páginas de comentários: decisão de escopo pode estar no último.
 
@@ -50,7 +50,7 @@ flowchart TD
 
 ## 4. Implemente em branch curta
 
-- Uma branch por issue, a partir de `origin/main`: `<tipo>/<N>-<descricao-curta>`, com o número da issue.
+- Uma branch por issue, a partir de `origin/main`: `<tipo>/<N>-<descricao-curta>`, com o número da issue. Criou a branch: avise a pessoa responsável pela issue, que move o item para In progress (você não move).
 - Commits pequenos, um passo lógico cada, no padrão `tipo: descrição` (`feat`, `fix`, `refactor`, `docs`, `chore`, `ci`).
 - Nunca faça commit direto na `main`.
 - Não leia `.env`. Use `.env.example`.
@@ -98,7 +98,7 @@ Regras:
 
 ## 6. Rode os checks e cole a saída real
 
-Rode os comandos de `Evidências Esperadas` da issue e os checks do repo:
+Rode os passos de `Como testar` e os comandos de `Evidências Esperadas` da issue e os checks do repo:
 
 | Repo     | Checks                                                                                                                                                                                                                                                         |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -126,7 +126,7 @@ Se o template não carregar (no clone ele não aparece sem `gh pr create`), o co
 
 ## 8. Pare no PR
 
-- Nunca mova a issue para Done nem para outra coluna.
+- Nunca mova a issue para Done nem para outra coluna. Quem move para In progress (ao criar a branch) e para In review (ao abrir o PR) é a pessoa responsável pela issue, que dirige você: avise-a.
 - Nunca faça merge.
 - Done é automático: o merge do PR com `Closes #N`, CI verde e 1 aprovação de outra pessoa fecha a issue e o board move o item para Done. Deploy e smoke em produção acontecem na entrega da sprint, não em cada PR.
 - Issue fechada como duplicata ou não planejada não vai para Done: o Team Lead tira o item do board.

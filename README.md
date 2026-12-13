@@ -1,6 +1,6 @@
 # .github
 
-Repositório especial da organização [Conloq](https://github.com/conloq). O README que aparece no perfil da organização está em [profile/README.md](profile/README.md): papéis da squad (PO, PM e Devs), fluxo de trabalho, padrões de commits/branches/PRs e links dos repositórios.
+Repositório especial da organização [Conloq](https://github.com/conloq). O README que aparece no perfil da organização está em [profile/README.md](profile/README.md): papéis da squad (PO, PM e Devs), padrões de commits/branches/PRs e links dos repositórios. O fluxo de trabalho está em [FLUXO.md](FLUXO.md).
 
 ## Conteúdo
 
@@ -16,7 +16,7 @@ O arquivo `.github/pull_request_template.md` deste repositório é o modelo de P
 
 O modelo cobre as cinco seções do laboratório da aula 08 de GAPS (Auditoria de Pull Requests e Revisão de Código), com estes nomes no template: Tipo de alteração, Issue, O que mudou, DoD e Critérios -> evidência. Além delas, tem Documentação atualizada, Checks rodados, Fora do escopo encontrado / DIVERGENT e Parecer do revisor. As cinco da aula:
 
-1. **Tipo de Alteração:** marque uma opção; ela deve bater com o prefixo do título (`feat`, `fix`, `refactor` ou `docs`).
+1. **Tipo de Alteração:** marque uma opção; ela deve bater com o prefixo do título (`feat`, `fix`, `refactor`, `docs`, `chore` ou `ci`).
 2. **Issue Relacionada:** `Closes #N` (também `Fixes` ou `Resolves`). A issue nasce no repo onde o código muda; issue de outro repo leva o nome dele: `Closes conloq/<repo>#N`. A issue fecha sozinha no merge.
 3. **Descrição das Alterações:** o que mudou e por quê, em poucas linhas.
 4. **Checklist da Definição de Pronto (DoD):** marque só o que foi feito. Item que não se aplica fica desmarcado, com uma nota. Fonte única do DoD do projeto: seção "DoD do projeto (todo PR)" da `conloq/documentation#56`.
