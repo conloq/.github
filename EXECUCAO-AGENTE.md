@@ -63,7 +63,7 @@ Vale para código novo ou alterado a partir de 10/12/2026. Código antigo que vo
 | Mudou | Teste obrigatório | Como |
 |---|---|---|
 | Rota do Back-End (nova ou alterada) | 1 teste do sucesso + 1 teste do erro principal que a issue pede (ex.: 400, 404, 409) | `node:test` + `fetch` em `test/<assunto>.test.js`, no mesmo jeito do `test/smoke.test.js` |
-| Lógica pura no frontend (validação, cálculo, formatação em `src/services/`) | 1 teste do caso válido + 1 do inválido | `node:test` em `scripts/`, como o teste de `validarRampa` |
+| Lógica pura no frontend (validação, cálculo, formatação em `src/services/`) | 1 teste do caso válido + 1 do inválido | caso novo com `node:test` dentro de `scripts/verify-frontend.mjs`, como o teste de `validarRampa` (o `npm test` roda só esse arquivo: arquivo novo em `scripts/` nunca roda) |
 | Tela do frontend | nenhum teste novo; o CI roda `npm run build` e a evidência é a captura de tela (exceção documentada à aula 08, nível 1) | |
 | Só docs, CI ou config | nenhum | |
 

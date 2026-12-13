@@ -76,13 +76,13 @@ body:
     id: como-fazer
     attributes:
       label: Como fazer
-      description: Só arquivos que você abriu na `main`. O resto vai em Pendências.
+      description: Só arquivos que você abriu na `main`, com função, rota, tabela e coluna reais. Nome novo leva "a aprovar". O resto vai em Pendências. A checagem 1 exige esta seção.
       value: |
         | Arquivo | O que muda |
         |---|---|
         | `caminho/real.js` | ... |
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: criterios

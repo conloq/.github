@@ -14,7 +14,7 @@ Repositório especial da organização [Conloq](https://github.com/conloq). O RE
 
 O arquivo `.github/pull_request_template.md` deste repositório é o modelo de Pull Request da organização. O GitHub preenche a descrição de todo Pull Request novo com ele, em qualquer repositório público da `conloq` que não tenha um modelo próprio. O `Testes-Automatizados-GAPS` tem o dele e não é afetado.
 
-O modelo segue o laboratório da aula 08 de GAPS (Auditoria de Pull Requests e Revisão de Código), com as mesmas cinco seções:
+O modelo cobre as cinco seções do laboratório da aula 08 de GAPS (Auditoria de Pull Requests e Revisão de Código), com estes nomes no template: Tipo de alteração, Issue, O que mudou, DoD e Critérios -> evidência. Além delas, tem Documentação atualizada, Checks rodados, Fora do escopo encontrado / DIVERGENT e Parecer do revisor. As cinco da aula:
 
 1. **Tipo de Alteração:** marque uma opção; ela deve bater com o prefixo do título (`feat`, `fix`, `refactor` ou `docs`).
 2. **Issue Relacionada:** `Closes #N` (também `Fixes` ou `Resolves`). A issue nasce no repo onde o código muda; issue de outro repo leva o nome dele: `Closes conloq/<repo>#N`. A issue fecha sozinha no merge.

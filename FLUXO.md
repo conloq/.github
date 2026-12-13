@@ -14,7 +14,7 @@ Atualizado em 12/12/2026 (Brasília): fluxo alinhado ao GAPS, da criação da is
 
 | Quem | Papel |
 |---|---|
-| **Haimon** (team lead) | Decide o que entra, discute cada issue com o Team Lead e dá o ok no texto final. Faz o merge. |
+| **Haimon** (coordenador do time) | Decide o que entra, discute cada issue com o Team Lead e dá o ok no texto final. Faz o merge dos PRs dos colegas depois da aprovação. PR aberto pela conta dele (inclusive pelos agentes dele) precisa da aprovação de outra pessoa do time antes do merge. |
 | **Team Lead** (agente do Haimon) | Coleta os fatos no código, escreve a issue, faz as checagens 1 e 2, publica, escreve o carimbo e muda o Status, sempre com ok do Haimon. Cuida do board, das docs e prepara a revisão. |
 | **Quem implementa** | Agentes do Haimon e os colegas, sozinhos ou com os agentes deles (Claude Code, Codex...). Pega uma issue Ready, implementa e abre o PR com `Closes #N`. Não aprova nem faz merge do próprio PR. |
 | **Revisor** | Outra pessoa do time, nunca o autor do PR. Dá o parecer pelo mapa da aula 08 (seção 3, fase C). |
@@ -34,8 +34,12 @@ flowchart TD
   B --> G1{Checagem 1<br/>tem tudo que precisa?}
   G1 -- falta coisa --> B
   G1 -- ok --> G2{Checagem 2<br/>bate com o código real?}
-  G2 -- não bate --> B
-  G2 -- ok --> PUB[Ok do Haimon: issue Draft publicada,<br/>carimbo Validada em sha data<br/>e Status Backlog, elegível]
+  G2 -- não bate --> DV[DIVERGENT em Pendências]
+  DV --> OK
+  G2 -- ok --> OK[Ok do Haimon:<br/>issue publicada em Draft]
+  OK --> PD{Pendências vazias?}
+  PD -- não --> RES[Fica Draft até resolver] --> G1
+  PD -- sim --> PUB[Carimbo Validada em sha data<br/>e Status Backlog, elegível]
   PUB --> SP[Sprint Planning escolhe:<br/>Ready + Sprint + responsável]
   SP --> REV{Quem implementa confere:<br/>código ou issue mudaram<br/>desde o carimbo?}
   REV -- mudou e não bate --> STOP[Para e avisa] --> G1
@@ -63,9 +67,9 @@ flowchart TD
 1. **Procura duplicata.** Se já existe issue aberta sobre isso, melhora ela. Se a parecida está fechada (o bug voltou, por exemplo), abre uma issue nova que cita a antiga (`Relacionada a conloq/<repo>#N`).
 2. **Rascunho pelo template "Especificação"**, no repo onde o código muda, com os nomes reais de arquivo, função, rota, tabela e coluna tirados do código. Nome novo leva "a aprovar".
 3. **Checagem 1:** resultado, critérios de aceite, "Checklist de Definição de Pronto (DoD)" só com o específico da entrega, fora do escopo, dependências (também no "blocked by"), épico pai, estimativa de 1 a 8, labels `scope:` e `type:`, Priority e "Como fazer" que dá para executar.
-4. **Checagem 2:** o Team Lead tenta *provar que a issue está errada* olhando o código, o banco e as outras issues. Contradição vira `DIVERGENT` em "Pendências" e a issue continua Draft. Coisa que ninguém sabe ainda fica como `A CONFIRMAR`.
-5. **Ok do Haimon.** Ele lê o texto final. Só então o Team Lead publica a issue com Status Draft, como sub-issue do épico.
-6. **Carimbo e Backlog.** Com ok do Haimon, o Team Lead escreve no corpo da issue a linha `Validada em <sha> (<data>)`, com a versão da `main` em que checou, e muda o Status para Backlog. A issue fica **elegível**, ainda não Ready.
+4. **Checagem 2:** o Team Lead tenta *provar que a issue está errada* olhando o código, o banco e as outras issues. Contradição não impede publicar: vira `DIVERGENT` em "Pendências", com o esperado e o atual. Coisa que ninguém sabe ainda fica como `A CONFIRMAR`.
+5. **Ok do Haimon.** Ele lê o texto final. Só então o Team Lead publica a issue com Status Draft, como sub-issue do épico. Com Pendências, ela fica Draft até resolver e ser conferida de novo.
+6. **Carimbo e Backlog.** Pendências vazias e com ok do Haimon, o Team Lead escreve no corpo da issue a linha `Validada em <sha> (<data>)`, com a versão da `main` em que checou, e muda o Status para Backlog. A issue fica **elegível**, ainda não Ready.
 7. **Ready só na Sprint Planning.** O time escolhe pelo objetivo da sprint, prioridade e capacidade, e põe Sprint e responsável. **Ninguém pega issue Draft, nem issue sem a linha `Validada em <sha> (<data>)`, em qualquer status.**
 
 ### Fase B: implementar (quem pegou a issue)

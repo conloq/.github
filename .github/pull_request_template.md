@@ -1,6 +1,6 @@
 ## Issue
 
-Closes #<!-- número da issue deste repo. Issue em outro repo: conloq/<repo>#número. Também valem Fixes (bug) e Resolves. -->
+Closes #<!-- número da issue deste repo. Também valem Fixes (bug) e Resolves. Issue em outro repo: troque a linha inteira por Closes conloq/<repo>#número. -->
 
 ## Tipo de alteração
 
@@ -47,7 +47,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 <!-- Resumo do DoD do projeto. Fonte única: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Some também o DoD específico da issue. -->
 
 - [ ] Só o escopo da issue. Achados fora do escopo listados abaixo, não corrigidos aqui.
-- [ ] Código novo com teste (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido). Tela, docs ou config: N/A.
+- [ ] Código novo com teste (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido). Tela: build no CI + captura de tela no PR. Só docs ou config: N/A.
 - [ ] Se mexe em rota: respostas seguem o contrato da issue (status HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro, JSON em camelCase).
 - [ ] Sem segredos (`.env`, senha, chave) nem `node_modules` nos commits.
 - [ ] Sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`).
