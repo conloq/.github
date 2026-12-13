@@ -98,7 +98,7 @@ body:
       label: Checklist de Definição de Pronto (DoD)
       description: |
         Só o específico desta entrega (GAPS, AT1 e AT2). Não repete os critérios de aceitação nem copia o DoD do projeto
-        (CI verde, 1 aprovação, docs, sem segredo), que vale para todo PR e mora na seção "DoD do projeto (todo PR)" da conloq/documentation#56.
+        (CI verde, docs, sem segredo), que vale para todo PR e mora na seção "DoD do projeto (todo PR)" da conloq/documentation#56.
       placeholder: |
         - [ ] Teste de `POST /rota`: 201 com corpo válido e 400 sem o campo obrigatório
         - [ ] `config/swagger.json` com a rota nova

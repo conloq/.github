@@ -46,7 +46,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 
 <!-- O DoD do projeto vale para todo PR e mora num lugar só: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Não há cópia aqui. -->
 
-- [ ] Conferi item por item o [DoD do projeto](https://github.com/conloq/documentation/issues/56) (seção "DoD do projeto (todo PR)"), inclusive a revisão do próprio diff (aula 08, etapa 3). O item "1 aprovação" é condição do merge: o revisor confere os outros antes de aprovar.
+- [ ] Conferi item por item o [DoD do projeto](https://github.com/conloq/documentation/issues/56) (seção "DoD do projeto (todo PR)"), inclusive a revisão do próprio diff (aula 08, etapa 3). O merge não exige aprovação (Haimon, 13/12/2026).
 - [ ] DoD específico desta entrega, copiado da seção "Checklist de Definição de Pronto (DoD)" da issue:
   - [ ] <!-- item da issue -->
 
@@ -56,7 +56,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 
 ## Parecer do revisor (aula 08)
 
-<!-- Quem revisa é outra pessoa, nunca o autor. Use a primeira linha que se aplica:
+<!-- Revisão opcional (o merge não exige aprovação desde 13/12/2026). Se houver, quem revisa é outra pessoa, nunca o autor. Use a primeira linha que se aplica:
      Request Changes: critério parcial, não iniciado ou divergente; quebra do DoD; evidência ausente; sem Closes/Fixes/Resolves; console.log, código comentado ou lixo no diff.
      Comment: dúvida que impede concluir a revisão; Approve só depois da resposta.
      Approve: todos os critérios feitos com evidência e DoD 100% cumprido. -->

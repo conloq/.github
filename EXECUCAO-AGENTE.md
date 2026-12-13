@@ -120,7 +120,7 @@ Use o template do repo. Ele pede:
 - **Checks rodados:** comando e resultado de cada um.
 - **Revisão do próprio diff (aula 08, etapa 3):** sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`, `node_modules`, `.env`).
 
-O revisor dá o parecer pelo mapa da aula 08 (seção 3, fase C, do [FLUXO.md](FLUXO.md)): critério parcial ou `não verificado` impede o Approve. Por isso, cole a evidência de cada critério.
+Revisão é opcional (o merge não exige aprovação desde 13/12/2026). Quando houver, o revisor dá o parecer pelo mapa da aula 08 (seção 3, fase C, do [FLUXO.md](FLUXO.md)): critério parcial ou `não verificado` impede o Approve. Por isso, cole a evidência de cada critério.
 
 Se o template não carregar (no clone ele não aparece sem `gh pr create`), o corpo do PR ainda traz: link da issue, o que mudou, cada critério com a sua evidência, docs atualizadas ou `Docs: sem impacto` com motivo, checks com saída real, lista de `não verificado` e fora do escopo. Evidência de rota vai no PR, não em outra issue.
 
@@ -128,7 +128,7 @@ Se o template não carregar (no clone ele não aparece sem `gh pr create`), o co
 
 - Nunca mova a issue para Done nem para outra coluna. Quem move para In progress (ao criar a branch) e para In review (ao abrir o PR) é a pessoa responsável pela issue, que dirige você: avise-a.
 - Nunca faça merge.
-- Done é automático: o merge do PR com `Closes #N`, CI verde e 1 aprovação de outra pessoa fecha a issue e o board move o item para Done. Deploy e smoke em produção acontecem na entrega da sprint, não em cada PR.
+- Done é automático: o merge do PR com `Closes #N` e CI verde fecha a issue e o board move o item para Done. Deploy e smoke em produção acontecem na entrega da sprint, não em cada PR.
 - Issue fechada como duplicata ou não planejada não vai para Done: o Team Lead tira o item do board.
 
 ## Relatório final do agente

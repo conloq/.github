@@ -48,7 +48,7 @@ Repositórios relacionados:
 
 O fluxo do time, da issue ao Done, está em [FLUXO.md](https://github.com/conloq/.github/blob/main/FLUXO.md). Quem implementa (pessoa ou agente de IA) segue [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md). Decisões e DoD do projeto: [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56).
 
-Em resumo: só pega issue `Ready` com a linha `Validada em <sha> (<data>)` no corpo; branch a partir da `main`; PR com `Closes #N`; CI verde e 1 aprovação de outra pessoa, que não seja o autor. Nunca enviar commits diretamente para `main`.
+Em resumo: só pega issue `Ready` com a linha `Validada em <sha> (<data>)` no corpo; branch a partir da `main`; PR com `Closes #N`; CI verde (aprovação não é obrigatória). Nunca enviar commits diretamente para `main`.
 
 ## Padrão de commits
 
@@ -141,7 +141,7 @@ git commit -m "feat: implementar CRUD de lotes"
 git push -u origin feat/31-implementar-crud-lotes
 ```
 
-Depois, abrir um Pull Request para `main`, explicar o que foi alterado e informar como foi testado. O merge exige CI verde e 1 aprovação de outra pessoa do time.
+Depois, abrir um Pull Request para `main`, explicar o que foi alterado e informar como foi testado. O merge exige CI verde; aprovação não é obrigatória.
 
 ## Pull Requests
 
@@ -152,7 +152,7 @@ Cada Pull Request deve:
 - informar os testes executados;
 - registrar limitações ou pendências;
 - evitar misturar Backend, Frontend, Design e Artigo sem necessidade;
-- passar no CI obrigatório e ter 1 aprovação de outra pessoa do time, que não seja o autor (a aprovação cai com commit novo).
+- passar no CI obrigatório (aprovação não é obrigatória desde 13/12/2026).
 
 Quando a alteração concluir uma Issue, usar uma referência apropriada no corpo do Pull Request, por exemplo:
 
