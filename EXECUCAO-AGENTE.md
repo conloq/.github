@@ -6,6 +6,8 @@ Sem `gh` (ou sem login): leia a issue e os comentários pela API REST pública, 
 
 Se este arquivo e a issue divergirem, a issue vale para o escopo e este arquivo vale para o método. Divergência entre a issue e o código não se resolve sozinho: vira `DIVERGENT` (passo 2).
 
+De onde vem: versão curta, para quem implementa, do ciclo completo (`docs/processo/ciclo-desenvolvimento.md`, no repo de coordenação do Team Lead); não cria regra nova. Precedência, a mesma em todos os documentos do fluxo: curso (aulas GAPS) > skills `fatec-gaps*` > overlay do Mash (só exceções documentadas) > ciclo de desenvolvimento (fonte do fluxo) > [FLUXO.md](FLUXO.md), este arquivo e os templates (derivados). Você não precisa abrir o repo de coordenação: a issue, o [FLUXO.md](FLUXO.md) e este arquivo bastam. DoD de todo PR: seção "DoD do projeto (todo PR)" da `conloq/documentation#56`.
+
 ```mermaid
 flowchart TD
   A[1. Revalidar a issue<br/>contra o HEAD] -->|instrução não bate<br/>com o código| X[PARAR e reportar]
@@ -23,10 +25,11 @@ flowchart TD
 ## 1. Revalide a issue antes de tocar no código
 
 1. Atualize as refs sem integrar: `git fetch origin`. Trabalhe a partir de `origin/main`.
-2. Ache na issue a linha `Validada em <sha> (<data>)`, escrita pelo Team Lead quando a issue foi a Ready. Liste os arquivos, rotas, models e migrations que ela cita (inclusive em `Como fazer`).
-3. Veja se algum deles mudou depois disso: `git log --oneline <sha>..origin/main -- <arquivos citados>`.
-4. Se mudou, ou se a issue não tem SHA: releia cada arquivo citado em `origin/main` e confira cada instrução da issue contra ele.
-5. Se uma instrução não bate mais com o código: **pare e reporte**. Não implemente. Informe o arquivo, o commit que mudou e a instrução afetada.
+2. Ache no corpo da issue a linha `Validada em <sha> (<data>)`, escrita pelo Team Lead quando a issue passou nas checagens. **Issue sem a linha `Validada em`: pare e avise.** Ninguém pega issue sem carimbo, em qualquer status.
+3. Liste os arquivos, rotas, models e migrations que a issue cita (inclusive em `Como fazer`) e veja se algum mudou depois do carimbo: `git log --oneline <sha>..origin/main -- <arquivos citados>`.
+4. Veja também se a própria issue mudou depois da data do carimbo: corpo, critérios de aceite e bloqueios (histórico de edição da issue e `updated_at`, comentários com decisão), e se outro repo que ela cita mudou o que ela usa.
+5. Se algo mudou: releia cada arquivo citado em `origin/main` e confira cada instrução da issue contra ele e contra o texto atual da issue.
+6. Se uma instrução não bate mais com o código ou com a issue: **pare e reporte**. Não implemente. Informe o arquivo ou a seção, o commit ou a edição que mudou e a instrução afetada. A issue volta para conferência do Team Lead.
 
 ## 2. Leia Contrato e Regras de Negócio
 
@@ -47,7 +50,7 @@ flowchart TD
 
 ## 4. Implemente em branch curta
 
-- Uma branch por issue, a partir de `origin/main`: `<tipo>/<resumo>`, como as que já existem (ex.: `chore/ambientes-dev-prod`).
+- Uma branch por issue, a partir de `origin/main`: `<tipo>/<N>-<descricao-curta>`, com o número da issue.
 - Commits pequenos, um passo lógico cada, no padrão `tipo: descrição` (`feat`, `fix`, `refactor`, `docs`, `chore`, `ci`).
 - Nunca faça commit direto na `main`.
 - Não leia `.env`. Use `.env.example`.
@@ -60,8 +63,8 @@ Vale para código novo ou alterado a partir de 10/12/2026. Código antigo que vo
 | Mudou | Teste obrigatório | Como |
 |---|---|---|
 | Rota do Back-End (nova ou alterada) | 1 teste do sucesso + 1 teste do erro principal que a issue pede (ex.: 400, 404, 409) | `node:test` + `fetch` em `test/<assunto>.test.js`, no mesmo jeito do `test/smoke.test.js` |
-| Lógica pura no frontend (validação, cálculo, formatação em `src/services/`) | 1 teste do caso válido + 1 do inválido | `node:test` em `scripts/`, como o teste de `validarRampa` |
-| Tela do frontend | nenhum teste novo; o CI roda `npm run build` e a evidência é a captura de tela | |
+| Lógica pura no frontend (validação, cálculo, formatação em `src/services/`) | 1 teste do caso válido + 1 do inválido | caso novo com `node:test` dentro de `scripts/verify-frontend.mjs`, como o teste de `validarRampa` (o `npm test` roda só esse arquivo: arquivo novo em `scripts/` nunca roda) |
+| Tela do frontend | nenhum teste novo; o CI roda `npm run build` e a evidência é a captura de tela (exceção documentada à aula 08, nível 1) | |
 | Só docs, CI ou config | nenhum | |
 
 - Não instale biblioteca de teste nova, não crie meta de cobertura, não escreva teste para código fora da issue.
@@ -111,10 +114,13 @@ Rode os comandos de `Evidências Esperadas` da issue e os checks do repo:
 
 Use o template do repo. Ele pede:
 
-- **Issue:** `Closes #<n>` quando a issue está no mesmo repo do PR (o normal: tela no `frontend`, rota no `Back-End`). Issue em outro repo: `Closes conloq/<repo>#<n>`. `Fixes` para bug.
+- **Issue:** `Closes #<n>` (também valem `Fixes` e `Resolves`) quando a issue está no mesmo repo do PR (o normal: tela no `frontend`, rota no `Back-End`). Issue em outro repo: `Closes conloq/<repo>#<n>`. `Fixes` para bug.
 - **Critérios para evidência:** cada Critério de Aceitação com a prova (saída de comando, resposta HTTP, screenshot) ou `não verificado` e o motivo.
 - **Documentação atualizada:** os arquivos de doc alterados, ou `Docs: sem impacto` com o motivo.
 - **Checks rodados:** comando e resultado de cada um.
+- **Revisão do próprio diff (aula 08, etapa 3):** sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`, `node_modules`, `.env`).
+
+O revisor dá o parecer pelo mapa da aula 08 (seção 3, fase C, do [FLUXO.md](FLUXO.md)): critério parcial ou `não verificado` impede o Approve. Por isso, cole a evidência de cada critério.
 
 Se o template não carregar (no clone ele não aparece sem `gh pr create`), o corpo do PR ainda traz: link da issue, o que mudou, cada critério com a sua evidência, docs atualizadas ou `Docs: sem impacto` com motivo, checks com saída real, lista de `não verificado` e fora do escopo. Evidência de rota vai no PR, não em outra issue.
 
@@ -122,7 +128,8 @@ Se o template não carregar (no clone ele não aparece sem `gh pr create`), o co
 
 - Nunca mova a issue para Done nem para outra coluna.
 - Nunca faça merge.
-- Done exige review e as evidências de entrega (PR mergeado, CI verde no commit do merge, deploy e smoke em produção quando a mudança vai para produção).
+- Done é automático: o merge do PR com `Closes #N`, CI verde e 1 aprovação de outra pessoa fecha a issue e o board move o item para Done. Deploy e smoke em produção acontecem na entrega da sprint, não em cada PR.
+- Issue fechada como duplicata ou não planejada não vai para Done: o Team Lead tira o item do board.
 
 ## Relatório final do agente
 
