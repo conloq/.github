@@ -80,7 +80,7 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O passo a passo completo 
 4. **Branch `<tipo>/<N>-<descricao-curta>`**, commits pequenos, nunca direto na `main`, nunca lê `.env`.
 5. **Docs na mesma branch**, ou escreve `Docs: sem impacto` com o motivo.
 6. **Código novo traz o teste mínimo** (tabela "Teste novo" do [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md)): rota, 1 teste do sucesso + 1 do erro principal; lógica pura do frontend, 1 caso válido + 1 inválido; tela, build no CI + captura de tela no PR. **Roda os testes e cola a saída real.** Teste que não rodou é "não verificado", nunca "passou".
-7. **Abre o PR com `Closes #N` e para.** Issue de outro repo: `Closes conloq/<repo>#N`. Não aprova nem faz merge do próprio PR, não mexe no board.
+7. **Abre o PR com `Closes #N` e para.** Issue de outro repo: `Closes conloq/<repo>#N`. Não aprova nem faz merge do próprio PR. A pessoa responsável pela issue move o item para In review; agente de IA não mexe no board.
 
 ### Fase C: entrar na main (CI + 1 aprovação)
 1. O CI roda sozinho no PR. Vermelho = merge travado, até pra admin.

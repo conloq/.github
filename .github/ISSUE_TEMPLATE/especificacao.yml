@@ -9,7 +9,6 @@
 name: Especificação (história ou tarefa técnica)
 description: Issue que diz o resultado, o contrato e como conferir. Nasce como Draft.
 title: "[AREA] Verbo + resultado"
-type: Feature
 body:
   - type: markdown
     attributes:
