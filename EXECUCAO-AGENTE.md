@@ -50,7 +50,7 @@ flowchart TD
 
 ## 4. Implemente em branch curta
 
-- Uma branch por issue, a partir de `origin/main`: `<tipo>/<N>-<descricao-curta>`, com o número da issue.
+- Uma branch por issue, a partir de `origin/main`: `<tipo>/<N>-<descricao-curta>`, com o número da issue. Criou a branch: avise a pessoa responsável pela issue, que move o item para In progress (você não move).
 - Commits pequenos, um passo lógico cada, no padrão `tipo: descrição` (`feat`, `fix`, `refactor`, `docs`, `chore`, `ci`).
 - Nunca faça commit direto na `main`.
 - Não leia `.env`. Use `.env.example`.

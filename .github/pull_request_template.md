@@ -46,7 +46,7 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 
 <!-- O DoD do projeto vale para todo PR e mora num lugar só: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Não há cópia aqui. -->
 
-- [ ] Conferi item por item o [DoD do projeto](https://github.com/conloq/documentation/issues/56) (seção "DoD do projeto (todo PR)"), inclusive a revisão do próprio diff (aula 08, etapa 3).
+- [ ] Conferi item por item o [DoD do projeto](https://github.com/conloq/documentation/issues/56) (seção "DoD do projeto (todo PR)"), inclusive a revisão do próprio diff (aula 08, etapa 3). O item "1 aprovação" é condição do merge: o revisor confere os outros antes de aprovar.
 - [ ] DoD específico desta entrega, copiado da seção "Checklist de Definição de Pronto (DoD)" da issue:
   - [ ] <!-- item da issue -->
 

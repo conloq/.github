@@ -66,7 +66,7 @@ flowchart TD
 ### Fase A: preparar a issue (Haimon + Team Lead)
 1. **Procura duplicata.** Se já existe issue aberta sobre isso, melhora ela. Se a parecida está fechada (o bug voltou, por exemplo), abre uma issue nova que cita a antiga (`Relacionada a conloq/<repo>#N`).
 2. **Rascunho pelo template "Especificação"**, no repo onde o código muda, com os nomes reais de arquivo, função, rota, tabela e coluna tirados do código. Nome novo leva "a aprovar".
-3. **Checagem 1:** resultado, critérios de aceite, "Checklist de Definição de Pronto (DoD)" só com o específico da entrega, fora do escopo, dependências (também no "blocked by"), épico pai, estimativa de 1 a 8, labels `scope:` e `type:`, Priority e "Como fazer" que dá para executar.
+3. **Checagem 1:** resultado, critérios de aceite, "Checklist de Definição de Pronto (DoD)" só com o específico da entrega, fora do escopo, dependências (também no "blocked by"), épico pai, estimativa de 1 a 8, labels `scope:` e `type:`, Priority, "Como fazer" que dá para executar e "Como testar" com passos que dá para seguir. Issue carimbada antes de 13/12/2026 sem "Como testar" ganha o campo quando for conferida de novo.
 4. **Checagem 2:** o Team Lead tenta *provar que a issue está errada* olhando o código, o banco e as outras issues. Contradição não impede publicar: vira `DIVERGENT` em "Pendências", com o esperado e o atual. Coisa que ninguém sabe ainda fica como `A CONFIRMAR`.
 5. **Ok do Haimon.** Ele lê o texto final. Só então o Team Lead publica a issue com Status Draft, como sub-issue do épico. Com Pendências, ela fica Draft até resolver e ser conferida de novo.
 6. **Carimbo e Backlog.** Pendências vazias e com ok do Haimon, o Team Lead escreve no corpo da issue a linha `Validada em <sha> (<data>)`, com a versão da `main` em que checou, e muda o Status para Backlog. A issue fica **elegível**, ainda não Ready.
@@ -87,7 +87,7 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O passo a passo completo 
 2. **1 aprovação de outra pessoa**, pelo mapa de parecer da aula 08:
    - **Request Changes:** algum critério parcial, não iniciado ou divergente; quebra do DoD do projeto; evidência ausente; falta `Closes`/`Fixes`/`Resolves`; `console.log` de depuração, código comentado ou lixo no diff.
    - **Comment:** dúvida que impede concluir a revisão. Approve só depois da resposta.
-   - **Approve:** só com todos os critérios feitos com evidência e o DoD 100% cumprido. Critério "parcial" ou "não verificado" no PR impede o Approve.
+   - **Approve:** só com todos os critérios feitos com evidência e o DoD 100% cumprido (a própria aprovação não entra: ela é condição do merge, não item que o revisor confere antes de aprovar). Critério "parcial" ou "não verificado" no PR impede o Approve.
    - Commit novo depois da aprovação derruba a aprovação: precisa aprovar de novo.
 3. Merge.
 4. **Done automático:** o merge com `Closes #N`, CI verde e aprovação fecha a issue e o board move ela para Done. Issue fechada como duplicata ou não planejada sai do board (o Team Lead arquiva o item), não vai para Done.
