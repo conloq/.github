@@ -8,6 +8,8 @@ Atualizado em 12/12/2026 (Brasília): fluxo alinhado ao GAPS, da criação da is
 
 **O fluxo vive no GitHub.** Colegas e os agentes deles só enxergam issue, board, `AGENTS.md`, templates e CI. Nada fica só na pasta de alguém.
 
+**Vale para todos os repos do Mash:** `conloq/Back-End`, `conloq/frontend`, `conloq/database`, `conloq/documentation`, `conloq/landing-page-conloq` e `conloq/.github`. Na landing, na documentation, no database e no `.github` a `main` ainda não exige 1 aprovação no GitHub (ligar é ação do Haimon); até lá a aprovação de outra pessoa vale pelo fluxo, sem a trava da proteção.
+
 ---
 
 ## 1. Quem faz o quê

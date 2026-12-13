@@ -76,7 +76,7 @@ The diagram is a navigation aid. Confirm every edge against code/configuration a
 ## Integration policy
 
 - Work from a branch and open a Pull Request; do not commit directly to `main`.
-- Review policy (Haimon, 10/12/2026): product PRs in `conloq/Back-End` and `conloq/frontend` need an approval from another person, who follows the lesson 08 verdict map in [`FLUXO.md`](./FLUXO.md), phase C. Current enforcement (approval count, dismissal on new commit) is live state: query it as below.
+- Review policy (Haimon, 10/12/2026; extended to every Mash repo on 13/12/2026): every PR in the Mash repos (Back-End, frontend, database, documentation, landing-page-conloq and this `.github`) needs an approval from another person, never the author, who follows the lesson 08 verdict map in [`FLUXO.md`](./FLUXO.md), phase C. Current enforcement (approval count, dismissal on new commit) is live state: query it as below.
 - Merge eligibility is determined by current branch protection, organization rulesets, required checks, conversation-resolution settings, and actor permissions. Query GitHub live; this file does not enumerate volatile enforcement.
 
 ## Context lifecycle
