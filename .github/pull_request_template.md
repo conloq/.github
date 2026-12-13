@@ -1,6 +1,6 @@
 ## Issue
 
-Closes #<!-- número da issue deste repo. Issue em outro repo: conloq/<repo>#número. Use Fixes para bug. -->
+Closes #<!-- número da issue deste repo. Issue em outro repo: conloq/<repo>#número. Também valem Fixes (bug) e Resolves. -->
 
 ## Tipo de alteração
 
@@ -20,7 +20,7 @@ Closes #<!-- número da issue deste repo. Issue em outro repo: conloq/<repo>#nú
 
 | Critério | Status | Evidência |
 |---|---|---|
-| <!-- copie o critério --> | feito / parcial / não verificado | <!-- saída de comando, método + rota + status + JSON, ou captura de tela --> |
+| <!-- copie o critério --> | feito / parcial / não verificado (parcial ou não verificado impede o Approve) | <!-- saída de comando, método + rota + status + JSON, ou captura de tela --> |
 
 ## Documentação atualizada
 
@@ -44,12 +44,22 @@ Impacto em outro repo: <!-- ex.: conloq/database, coluna nova. Ou "nenhum". -->
 
 ## DoD
 
+<!-- Resumo do DoD do projeto. Fonte única: seção "DoD do projeto (todo PR)" da conloq/documentation#56. Some também o DoD específico da issue. -->
+
 - [ ] Só o escopo da issue. Achados fora do escopo listados abaixo, não corrigidos aqui.
 - [ ] Código novo com teste (rota: sucesso + erro principal; lógica pura do frontend: válido + inválido). Tela, docs ou config: N/A.
 - [ ] Se mexe em rota: respostas seguem o contrato da issue (status HTTP, `{ "message": ... }` no sucesso, `{ "error": ... }` no erro, JSON em camelCase).
 - [ ] Sem segredos (`.env`, senha, chave) nem `node_modules` nos commits.
+- [ ] Sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`).
 - [ ] Diferença entre a issue e o código (`DIVERGENT`) listada abaixo, sem escolha silenciosa.
 
 ## Fora do escopo encontrado / DIVERGENT
 
 <!-- Opcional. Bug ou divergência achada e NÃO corrigida aqui. -->
+
+## Parecer do revisor (aula 08)
+
+<!-- Quem revisa é outra pessoa, nunca o autor. Use a primeira linha que se aplica:
+     Request Changes: critério parcial, não iniciado ou divergente; quebra do DoD; evidência ausente; sem Closes/Fixes/Resolves; console.log, código comentado ou lixo no diff.
+     Comment: dúvida que impede concluir a revisão; Approve só depois da resposta.
+     Approve: todos os critérios feitos com evidência e DoD 100% cumprido. -->

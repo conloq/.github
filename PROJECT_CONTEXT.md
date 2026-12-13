@@ -6,7 +6,7 @@ Use this index before non-trivial work. It points to sources; it is not a snapsh
 
 - **Mash**: software project for monitoring the mashing stage in craft-beer production.
 - **Canonical work board**: [GitHub Project #2, “Mash”](https://github.com/orgs/conloq/projects/2). Query it live for Status, Priority, Área, Size, Story Points, Sprint, assignments, and other operational fields. A stale/copy Project is not authoritative.
-- **Roadmap and durable project decisions**: [`conloq/mash#66`](https://github.com/conloq/mash/issues/66). It records intent and decisions; it does not prove implementation.
+- **Roadmap and durable project decisions**: [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56). It records intent and decisions; it does not prove implementation.
 - **Current implementation**: inspect code/configuration at the target repository, branch, and SHA. Do not infer implementation from an Issue, README, or product-presentation page.
 
 ## Repository registry
@@ -20,7 +20,7 @@ Use this index before non-trivial work. It points to sources; it is not a snapsh
 | [`conloq/conloq`](https://github.com/conloq/conloq) | Institutional repository of the Conloq organization | No Mash runtime | `README.md`, `pyproject.toml`, `src/conloq/` |
 | [`conloq/database`](https://github.com/conloq/database) | Database documentation and reference artifacts | No | `README.md`, SQL/diagram/evidence files; not schema authority |
 | [`conloq/documentation`](https://github.com/conloq/documentation) | Human-facing technical, functional, and academic documentation | No | `README.md`, area guides, `geral/` |
-| [`conloq/mash`](https://github.com/conloq/mash) | Issue/roadmap home; legacy application code is not the current runtime authority | Legacy/work tracking | Issue #66 for current roadmap/decisions; verify implementation in active runtime repos |
+| [`conloq/mash`](https://github.com/conloq/mash) | Legacy system; its open issues moved on 09/12/2026 to the product repos and `conloq/documentation` (roadmap #56); legacy application code is not the current runtime authority | Legacy | Closed issues only (history); current roadmap and decisions in `conloq/documentation#56`; verify implementation in active runtime repos |
 
 Read each repo’s `AGENTS.md` when present. Local entrypoints add repo-specific commands and boundaries; they do not override live GitHub state or code evidence.
 
@@ -42,7 +42,7 @@ Read each repo’s `AGENTS.md` when present. Local entrypoints add repo-specific
 | What runs now? | Code/configuration at the target SHA, exercised where needed |
 | What is the API contract? | Back-End routes/controllers and `config/swagger.json` at the target SHA; compare actual consumers |
 | What creates/evolves the database schema? | Back-End Sequelize migrations; `database` is reference documentation |
-| What was decided or intended? | Current decision/roadmap text in `conloq/mash#66` and relevant ADR/technical documentation |
+| What was decided or intended? | Current decision/roadmap text in `conloq/documentation#56` and relevant ADR/technical documentation |
 | What is the current task/status/priority/sprint/ownership? | Live Project #2, Issue, PR, branch, and check state |
 | How should a repeatable process be performed? | Versioned procedures/skills, where available; process instructions are not project-fact authorities |
 | How is GitHub accessed? | GitHub UI, API, CLI, or connector; these are transports, not sources of truth |
@@ -69,14 +69,14 @@ The diagram is a navigation aid. Confirm every edge against code/configuration a
 
 ## Current scope and technical boundaries
 
-- Semester scope, route groups, and deferred features are defined centrally in [`conloq/mash#66`](https://github.com/conloq/mash/issues/66) and [`conloq/documentation/geral/README.md`](https://github.com/conloq/documentation/blob/main/geral/README.md).
+- Semester scope, route groups, and deferred features are defined centrally in [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) and [`conloq/documentation/geral/README.md`](https://github.com/conloq/documentation/blob/main/geral/README.md).
 - The public landing page presents the complete product vision and is not implementation evidence.
-- Re-check current code and `conloq/mash#66` before asserting status for a specific task.
+- Re-check current code and `conloq/documentation#56` before asserting status for a specific task.
 
 ## Integration policy
 
 - Work from a branch and open a Pull Request; do not commit directly to `main`.
-- Required human approvals: **0**. A review may be useful but is not a mandatory approval gate.
+- Required human approvals: **1** from another person in `conloq/Back-End` and `conloq/frontend`, dismissed on a new commit (checked on 12/12/2026); the reviewer follows the lesson 08 verdict map in [`FLUXO.md`](./FLUXO.md), phase C. This `.github` repository requires 0.
 - Merge eligibility is determined by current branch protection, organization rulesets, required checks, conversation-resolution settings, and actor permissions. Query GitHub live; this file does not enumerate volatile enforcement.
 
 ## Context lifecycle

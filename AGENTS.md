@@ -18,10 +18,10 @@ Start with [`PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) for the portable Conloq/
 
 ## Changes and validation
 
-Before changing a workflow, inspect its callers, triggers, permissions, and current GitHub runs. Before changing a template or policy statement, compare it with current GitHub enforcement and the canonical decision in `conloq/mash#66`.
+Before changing a workflow, inspect its callers, triggers, permissions, and current GitHub runs. Before changing a template or policy statement, compare it with current GitHub enforcement and the flow source (FLUXO.md, which derives from `docs/processo/ciclo-desenvolvimento.md` in the coordination repo) and the canonical decision in `conloq/documentation#56`.
 
 Run the repository's documented automation tests only when the corresponding automation changes. Do not invent commands, alter Project/Issue state as a side effect of documentation work, or add harness-specific project facts here.
 
 ## Contribution
 
-Use a branch and Pull Request; never commit directly to `main`. Human approvals are not a required policy gate. Query current branch protection, organization rulesets, checks, conversation-resolution requirements, and actor permissions before claiming a merge is unblocked.
+Use a branch and Pull Request; never commit directly to `main`. In this repository human approvals are not a required gate (0 required on 12/12/2026); in `conloq/Back-End` and `conloq/frontend` 1 approval from another person is required. Query current branch protection, organization rulesets, checks, conversation-resolution requirements, and actor permissions before claiming a merge is unblocked.
