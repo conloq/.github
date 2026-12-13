@@ -8,7 +8,7 @@ Atualizado em 13/12/2026 (Brasília): merge sem aprovação obrigatória. Antes,
 
 **O fluxo vive no GitHub.** Colegas e os agentes deles só enxergam issue, board, `AGENTS.md`, templates e CI. Nada fica só na pasta de alguém.
 
-**Vale para todos os repos do Mash:** `conloq/Back-End`, `conloq/frontend`, `conloq/database`, `conloq/documentation`, `conloq/landing-page-conloq` e `conloq/.github`. **Sem aprovação obrigatória** (Haimon, 13/12/2026): nenhum PR precisa de aprovação para o merge. Vale PR + CI verde onde houver CI obrigatório. Revisão de outra pessoa é opcional; quando acontecer, segue o mapa da aula 08 (seção 3, fase C).
+**Vale para todos os repos do Mash:** `conloq/Back-End`, `conloq/frontend`, `conloq/database`, `conloq/documentation`, `conloq/landing-page-conloq` e `conloq/.github`. **Sem aprovação obrigatória** (Haimon, 13/12/2026): nenhum PR precisa de aprovação para o merge. Vale PR + CI verde onde houver CI obrigatório; no repo sem CI obrigatório (ou PR que não dispara check), o merge segue sem esperar check. Revisão de outra pessoa é opcional; quando acontecer, segue o mapa da aula 08 (seção 3, fase C).
 
 ---
 
@@ -52,7 +52,9 @@ flowchart TD
   CHK -- ok --> PR[Abre PR com Closes #N]
   PR --> CI{CI obrigatório}
   CI -- vermelho --> IMP
-  CI -- verde --> MG[Merge na main]
+  CI -- verde --> RV{Tem Request Changes<br/>ou Comment pendente?}
+  RV -- sim --> IMP
+  RV -- não --> MG[Merge na main]
   MG --> DONE[Issue fecha e vai<br/>pra Done sozinha]
   DONE --> SPR[Entrega da sprint:<br/>deploy no Render]
   SPR --> SM{Teste rápido em produção}
