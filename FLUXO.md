@@ -14,7 +14,7 @@ Atualizado em 12/12/2026 (Brasília): fluxo alinhado ao GAPS, da criação da is
 
 | Quem | Papel |
 |---|---|
-| **Haimon** (coordenador do time) | Decide o que entra, discute cada issue com o Team Lead e dá o ok no texto final. Faz o merge dos PRs dos colegas depois da aprovação. PR aberto pela conta dele (inclusive pelos agentes dele) precisa da aprovação de outra pessoa do time antes do merge. |
+| **Haimon** (coordenador do time) | Decide o que entra, discute cada issue com o Team Lead e dá o ok no texto final. Faz o merge dos PRs dos colegas depois da aprovação. PR aberto pela conta dele (inclusive pelos agentes dele) precisa da aprovação de outra pessoa do time; depois dela, o merge também é dele. |
 | **Team Lead** (agente do Haimon) | Coleta os fatos no código, escreve a issue, faz as checagens 1 e 2, publica, escreve o carimbo e muda o Status, sempre com ok do Haimon. Cuida do board, das docs e prepara a revisão. |
 | **Quem implementa** | Agentes do Haimon e os colegas, sozinhos ou com os agentes deles (Claude Code, Codex...). Pega uma issue Ready, implementa e abre o PR com `Closes #N`. Não aprova nem faz merge do próprio PR. |
 | **Revisor** | Outra pessoa do time, nunca o autor do PR. Dá o parecer pelo mapa da aula 08 (seção 3, fase C). |
