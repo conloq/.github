@@ -24,4 +24,4 @@ Run the repository's documented automation tests only when the corresponding aut
 
 ## Contribution
 
-Use a branch and Pull Request; never commit directly to `main`. In this repository human approvals are not a required gate (0 required on 12/12/2026); in `conloq/Back-End` and `conloq/frontend` 1 approval from another person is required. Query current branch protection, organization rulesets, checks, conversation-resolution requirements, and actor permissions before claiming a merge is unblocked.
+Use a branch and Pull Request; never commit directly to `main`. Review policy (Haimon, 10/12/2026): product PRs in `conloq/Back-End` and `conloq/frontend` need an approval from another person, following the lesson 08 verdict map in `FLUXO.md`, phase C. Whether GitHub enforces it, and what this repository enforces, is live state: Query current branch protection, organization rulesets, checks, conversation-resolution requirements, and actor permissions before claiming a merge is unblocked.
