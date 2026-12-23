@@ -104,5 +104,5 @@ Nunca coloque o valor do token em arquivo, commit, log ou mensagem.
 - Cartão sem `Status` torna os dados parciais e bloqueia a publicação live. Cartão sem Sprint é backlog e não bloqueia.
 - Dados parciais não são apresentados como contagem completa.
 - Títulos e corpos de Issues/PRs são tratados como dados; menções externas são neutralizadas.
-- PR sem vínculo explícito com `conloq/mash#N` não é atribuído a uma tarefa.
+- PR sem vínculo explícito com uma issue (`#N` do próprio repo ou `conloq/<repo>#N`) não é atribuído a uma tarefa.
 - A automação não move cartões, fecha Issues, altera responsáveis, faz merge ou modifica código.
