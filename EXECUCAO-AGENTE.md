@@ -120,7 +120,9 @@ Use o template do repo. Ele pede:
 - **Checks rodados:** comando e resultado de cada um.
 - **Revisão do próprio diff (aula 08, etapa 3):** sem `console.log` de depuração, sem código comentado, sem lixo no diff (`dist/`, `.DS_Store`, `node_modules`, `.env`).
 
-Revisão é opcional (o merge não exige aprovação desde 13/12/2026). Quando houver, o revisor dá o parecer pelo mapa da aula 08 (seção 3, fase C, do [FLUXO.md](FLUXO.md)): critério parcial ou `não verificado` impede o Approve. Por isso, cole a evidência de cada critério.
+No Back-End e no frontend, o CodeRabbit revisa o PR e o merge espera ele: corrija ou responda cada comentário e marque como resolvido.
+
+Revisão de outra pessoa é opcional (o merge não exige aprovação desde 13/12/2026). Quando houver, o revisor dá o parecer pelo mapa da aula 08 (seção 3, fase C, do [FLUXO.md](FLUXO.md)): critério parcial ou `não verificado` impede o Approve. Por isso, cole a evidência de cada critério.
 
 Se o template não carregar (no clone ele não aparece sem `gh pr create`), o corpo do PR ainda traz: link da issue, o que mudou, cada critério com a sua evidência, docs atualizadas ou `Docs: sem impacto` com motivo, checks com saída real, lista de `não verificado` e fora do escopo. Evidência de rota vai no PR, não em outra issue.
 

@@ -1,6 +1,6 @@
 # Guia do fluxo de trabalho do Mash (Conloq)
 
-Atualizado em 13/12/2026 (Brasília): merge sem aprovação obrigatória. Antes, em 12/12/2026: fluxo alinhado ao GAPS, da criação da issue até a entrega da funcionalidade. Estado do GitHub conferido pela API na mesma data.
+Atualizado em 30/12/2026 (Brasília): CodeRabbit revisa todo PR do Back-End e do frontend. Antes, em 13/12/2026: merge sem aprovação obrigatória. Antes, em 12/12/2026: fluxo alinhado ao GAPS, da criação da issue até a entrega da funcionalidade. Estado do GitHub conferido pela API na mesma data.
 
 **Em uma frase:** toda tarefa vira uma issue no GitHub, nasce Draft, é checada contra o código e fica elegível com o carimbo, vira Ready só na Sprint Planning, quem implementa trabalha numa branch, o robô de testes (CI) barra código quebrado e o merge leva a issue para Done sozinho.
 
@@ -100,6 +100,9 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O passo a passo completo 
 
 ### Fase C: entrar na main (CI verde, sem aprovação obrigatória)
 1. O CI roda sozinho no PR. Vermelho = merge travado, até pra admin.
+   - **Revisão por IA (Back-End e frontend, Haimon, 30/12/2026):** o CodeRabbit revisa todo PR e comenta na linha do problema. O merge espera o check `CodeRabbit` terminar e todo comentário ser resolvido: corrija e envie de novo, ou responda por que não se aplica e marque como resolvido. A IA é filtro inicial (aula 04); quem responde pela regra de negócio é a equipe.
+   - Limite gratuito esgotado não trava o PR: o check passa com aviso. Para pedir a revisão depois, comente `@coderabbitai review`.
+   - Pode clicar em "Enable auto-merge": o PR entra sozinho quando os checks passarem e os comentários estiverem resolvidos.
 2. **Revisão opcional.** Desde 13/12/2026 (Haimon) o merge não exige aprovação. Se outra pessoa revisar, usa o mapa de parecer da aula 08:
    - **Request Changes:** algum critério parcial, não iniciado ou divergente; quebra do DoD do projeto; evidência ausente; falta `Closes`/`Fixes`/`Resolves`; `console.log` de depuração, código comentado ou lixo no diff.
    - **Comment:** dúvida que impede concluir a revisão. Approve só depois da resposta.
@@ -141,7 +144,7 @@ flowchart LR
 | Código ou issue mudou depois do carimbo | linha do carimbo com o SHA e a data | quem implementa reconfere no início | |
 | Sai do escopo | regra no `AGENTS.md` | seção "fora do escopo" no PR | revisão opcional |
 | Código quebrado | teste mínimo no PR | **CI obrigatório** | teste em produção na entrega da sprint |
-| PR entra sem ninguém olhar | CI obrigatório + evidência no PR | revisão opcional de outra pessoa | |
+| PR entra sem ninguém olhar | CI obrigatório + evidência no PR | CodeRabbit no Back-End e no frontend | revisão opcional de outra pessoa |
 | Doc velha | regra no `AGENTS.md` | template do PR pede | revisão opcional |
 | Agente inventa resultado | regra "cola a saída real" | CI roda de verdade | |
 | Vazamento de segredo | agente não lê `.env` | regra "evidência sem segredo" | |
@@ -173,6 +176,7 @@ Texto é conselho: o agente pode ignorar. **O CI obrigatório é a única trava 
 | Template de issue "Especificação" (vem do `conloq/.github`) | ✓ | ✓ |
 | CI roda em todo PR | ✓ `test-and-lint`: instala, formatação, migrations ida e volta, testes (Node 22) | ✓ `Lint and Format`: lint e formatação; `Test and Build`: `npm ci`, `npm test`, `npm run build` |
 | CI obrigatório na `main` | ✓ | ✓ `Lint and Format` e `Test and Build` |
+| Merge espera o check `CodeRabbit` (desde 30/12/2026) | ✓ | ✓ |
 | Vale até pra admin | ✓ | ✓ |
 | Sem force push na `main` | ✓ | ✓ |
 | Conversas do PR resolvidas antes do merge | ✓ | ✓ |
