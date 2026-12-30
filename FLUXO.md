@@ -100,8 +100,8 @@ Regras fixas no `AGENTS.md` do Back-End e do frontend. O passo a passo completo 
 
 ### Fase C: entrar na main (CI verde, sem aprovação obrigatória)
 1. O CI roda sozinho no PR. Vermelho = merge travado, até pra admin.
-   - **Revisão por IA (Back-End e frontend, Haimon, 30/12/2026):** o CodeRabbit revisa todo PR e comenta na linha do problema. O merge espera o check `CodeRabbit` terminar e todo comentário ser resolvido: corrija e envie de novo, ou responda por que não se aplica e marque como resolvido. A IA é filtro inicial (aula 04); quem responde pela regra de negócio é a equipe.
-   - Limite gratuito esgotado não trava o PR: o check passa com aviso. Para pedir a revisão depois, comente `@coderabbitai review`.
+   - **Revisão por IA (Back-End e frontend, Haimon, 30/12/2026):** o CodeRabbit revisa todo PR e comenta na linha do problema. O merge espera o check `CodeRabbit` terminar e todo comentário de revisão (na linha do código) ser resolvido: corrija e envie de novo, ou responda por que não se aplica e marque como resolvido. A IA é filtro inicial (aula 04); quem responde pela regra de negócio é a equipe.
+   - Exceção: com o limite gratuito esgotado, o check passa com aviso e o PR pode entrar sem revisão da IA. Para pedir a revisão depois, comente `@coderabbitai review`.
    - Pode clicar em "Enable auto-merge": o PR entra sozinho quando os checks passarem e os comentários estiverem resolvidos.
 2. **Revisão opcional.** Desde 13/12/2026 (Haimon) o merge não exige aprovação. Se outra pessoa revisar, usa o mapa de parecer da aula 08:
    - **Request Changes:** algum critério parcial, não iniciado ou divergente; quebra do DoD do projeto; evidência ausente; falta `Closes`/`Fixes`/`Resolves`; `console.log` de depuração, código comentado ou lixo no diff.
@@ -144,7 +144,7 @@ flowchart LR
 | Código ou issue mudou depois do carimbo | linha do carimbo com o SHA e a data | quem implementa reconfere no início | |
 | Sai do escopo | regra no `AGENTS.md` | seção "fora do escopo" no PR | revisão opcional |
 | Código quebrado | teste mínimo no PR | **CI obrigatório** | teste em produção na entrega da sprint |
-| PR entra sem ninguém olhar | CI obrigatório + evidência no PR | CodeRabbit no Back-End e no frontend | revisão opcional de outra pessoa |
+| PR entra sem ninguém olhar | CI obrigatório + evidência no PR | CodeRabbit no Back-End e no frontend, salvo limite gratuito esgotado | revisão opcional de outra pessoa |
 | Doc velha | regra no `AGENTS.md` | template do PR pede | revisão opcional |
 | Agente inventa resultado | regra "cola a saída real" | CI roda de verdade | |
 | Vazamento de segredo | agente não lê `.env` | regra "evidência sem segredo" | |
