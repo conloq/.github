@@ -206,6 +206,7 @@ Regra até fechar: **quem faz o passo confere à mão e cola a prova no PR ou na
 | Este guia | `conloq/.github/FLUXO.md` |
 | Ciclo completo (fonte do fluxo) | `docs/processo/ciclo-desenvolvimento.md` no repo de coordenação do Team Lead |
 | Como executar uma issue | [EXECUCAO-AGENTE.md](EXECUCAO-AGENTE.md) |
+| Ferramentas de IA recomendadas (opcionais) e como instalar | [guia no `conloq/ai-stack`](https://github.com/conloq/ai-stack/blob/main/GUIA-INSTALACAO.md) |
 | DoD do projeto | seção "DoD do projeto (todo PR)" da `conloq/documentation#56` |
 | Regras de cada repo | `AGENTS.md` do Back-End e do frontend |
 | Exceções do Mash às regras do curso | `docs/processo/overlay-gaps-mash.md` no repo de coordenação |
